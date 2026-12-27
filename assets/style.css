@@ -135,7 +135,7 @@ h1.h-main {
   margin-bottom: 10px;
 }
 
-.sec-studio h1.h-main, .sec-studio h2.h-sec { color: #f5efe6; }
+.sec-studio h1.h-main, .sec-studio h2.h-sec, .hero-studio h1.h-main { color: #f5efe6; }
 
 h2.h-sec {
   font-family: var(--font-serif);
