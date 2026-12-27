@@ -48,10 +48,8 @@
       if (!window.fbq) return false;
       var cleanPhone = (phone || "").replace(/\D/g, "");
       var dedupKey = "pbm_purchased_" + cleanPhone;
-      // Chống đếm trùng Purchase nếu khách bấm gửi lại cùng SĐT trong phiên
-      if (sessionStorage.getItem(dedupKey)) {
-        return false;
-      }
+      if (sessionStorage.getItem(dedupKey)) return false;
+
       var eventId = "PBM_" + Date.now() + "_" + cleanPhone.slice(-4);
       window.fbq(
         "track",

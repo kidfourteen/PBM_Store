@@ -1,23 +1,15 @@
-# PBM - Phật Bản Mệnh (Website Tổng + Phễu Landing Page 12 Con Giáp)
+# PBM — Phật Bản Mệnh (Phiên Bản V2)
 
-## 1. Cấu trúc thư mục
-- `index.html`: Trang chủ thương hiệu PBM.
-- `chon-tuoi.html`: **Link đích chạy Facebook Ads** (khách chọn 12 con giáp).
-- `ban-menh.html`: Landing Page động (`?tuoi=suu`, `?tuoi=mui`...) theo Phương án A.
-- `assets/data.js`: Cấu hình Pixel ID, Webhook đổ đơn, giá 389.000đ, nội dung 12 con giáp.
-- `assets/pixel.js`: Facebook Pixel 4 tầng (`PageView` → `ViewContent` → `InitiateCheckout` → `Purchase 389K` chống đếm trùng).
-- `google-apps-script.js`: Code dán vào Google Sheets để lưu đơn + bắn Telegram.
+## Điểm mới ở V2
+1. **Thoát khỏi phong cách AI:** Bỏ nền đen toàn trang + viền phát sáng + emoji tràn lan. Chuyển sang phong cách **thủ công mỹ nghệ cao cấp** (nền giấy ngà sáng dễ đọc, chữ mực sâu, dấu ấn đỏ son, kết hợp khối studio đen liền mạch cho ảnh 1:1).
+2. **Đẩy chuyển đổi (CRO):** Ảnh 1:1 vị Phật + Giá 389.000đ + Nút "Thỉnh Ngay" hiện ngay màn hình đầu; bảng quy đổi giá trị 7 món rõ ràng; 3 ảnh thật khách hàng đặt ngay trên Form.
+3. **Hỗ trợ nhiều ảnh 1:1 không bị cắt + Phóng to Lightbox:** Sửa mảng `images` trong `PBM_DETAIL_SECTIONS` tại `assets/data.js` để thêm bao nhiêu ảnh tùy thích (VD: `mat-sau-1.webp`, `mat-sau-2.webp`, `mat-sau-3.webp`).
+4. **Đã điền sẵn link Google Apps Script** của bạn vào `assets/data.js`.
 
-## 2. Cách thả ảnh sản phẩm của bạn
-Nén ảnh sang `.webp` (<100KB/ảnh) và thả vào thư mục `assets/images/` theo đúng tên:
-- 12 ảnh vị Phật theo tuổi:
-  `tuoi-ty.webp`, `tuoi-suu.webp`, `tuoi-dan.webp`, `tuoi-mao.webp`, `tuoi-thin.webp`, `tuoi-ty-ran.webp`, `tuoi-ngo.webp`, `tuoi-mui.webp`, `tuoi-than.webp`, `tuoi-dau.webp`, `tuoi-tuat.webp`, `tuoi-hoi.webp`
-  *(Lưu ý: các tuổi chung vị Phật như Sửu-Dần, Thìn-Tỵ, Mùi-Thân, Tuất-Hợi bạn có thể sửa đường dẫn dùng chung 1 file ảnh trong `assets/data.js` cho nhẹ repo).*
-- 5 ảnh cận cảnh chế tác chung:
-  `mo-nap.webp`, `mat-lung.webp`, `cam-tay.webp`, `bo-8-vi.webp`, `tri-chu.webp`
-
-## 3. Kích hoạt Pixel & Đổ đơn về Google Sheets/Telegram
-1. Mở `assets/data.js`:
-   - Thay `YOUR_FACEBOOK_PIXEL_ID` bằng ID Pixel của bạn.
-   - Thay `YOUR_GOOGLE_APPS_SCRIPT_WEBAPP_URL` bằng link Web App sau khi deploy `google-apps-script.js`.
-2. Đẩy toàn bộ thư mục lên **GitHub** → bật **GitHub Pages** (hoặc nối **Cloudflare Pages**) là chạy miễn phí 100%.
+## Danh sách ảnh cần thả vào `assets/images/`
+- **8 ảnh vị Phật (dùng chung cho 12 tuổi):**
+  `tuoi-ty.webp`, `tuoi-suu.webp` (dùng chung Dần), `tuoi-mao.webp`, `tuoi-thin.webp` (dùng chung Tỵ), `tuoi-ngo.webp`, `tuoi-mui.webp` (dùng chung Thân), `tuoi-dau.webp`, `tuoi-tuat.webp` (dùng chung Hợi).
+- **Ảnh chi tiết & quà tặng:**
+  `chi-tiet-1.webp`, `thong-so.webp`, `mat-sau-1.webp`, `mat-sau-2.webp`, `bo-8-vi.webp`, `qua-tang-1.webp`
+- **3 ảnh thật khách hàng trên Form:**
+  `fb-1.webp`, `fb-2.webp`, `fb-3.webp`
