@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PBM - Phật Bản Mệnh | Pháp Khí Gàu Đồng Nguyên Khối 12 Con Giáp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">✦ PBM • PHẬT BẢN MỆNH</div>
+      <a href="chon-tuoi.html" class="btn-switch">Tra cứu tuổi 2027 →</a>
+    </header>
+
+    <section class="section text-center">
+      <span class="badge">PHÁP KHÍ HỘ MỆNH 12 CON GIÁP</span>
+      <h1 class="title-main">Gàu Đồng Phật Bản Mệnh<br/>An Tâm Đón Năm Đinh Mùi 2027</h1>
+      <p class="muted" style="font-size:14px; margin-bottom:18px;">
+        Chế tác thủ công từ đồng nguyên khối, thiết kế mở nắp bản lề tinh xảo, viền đính đá xanh lục bảo. Đủ 8 vị Phật độ mệnh cho 12 con giáp.
+      </p>
+      <a id="heroCta" href="chon-tuoi.html" class="cta-btn">XEM BẢN MỆNH 2027 THEO TUỔI →</a>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section class="section">
+      <h2 class="title-sec text-center">8 Vị Phật Bản Mệnh Độ Trì 12 Con Giáp</h2>
+      <p class="muted text-center" style="font-size:13.5px; margin-bottom:14px;">
+        Bấm trực tiếp vào tuổi của bạn để xem lưu tâm năm 2027 và vị Phật hộ mệnh tương ứng:
+      </p>
+      <div id="homeZodiacGrid" class="zodiac-grid"></div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section class="section">
+      <div class="card text-center">
+        <span class="badge badge-emerald">ƯU ĐÃI HỮU DUYÊN TRỌN BỘ</span>
+        <div style="margin:6px 0;">
+          <span class="price-now">389.000đ</span>
+          <span class="price-old">780.000đ</span>
+        </div>
+        <p class="muted" style="font-size:13px; margin-bottom:14px;">
+          Freeship toàn quốc • Tặng kèm dây đeo, mặt đá cùng vị Phật, hộp nhung & vòng Tỳ Hưu đá.
+        </p>
+        <a id="bottomCta" href="chon-tuoi.html" class="cta-btn">CHỌN TUỔI ĐỂ THỈNH NGAY →</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="serif gold" style="font-size:14px; margin-bottom:4px;">PBM — PHẬT BẢN MỆNH</div>
+      <div>Pháp khí đồng nguyên khối • Bảo hành 1 đổi 1 • Freeship toàn quốc</div>
+    </footer>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/pixel.js"></script>
+  <script>
+    PBM_Pixel.init(PBM_CONFIG.PIXEL_ID);
+    const utm = getUtmQueryString();
+    const utmSuffix = utm ? "&" + utm : "";
+    if (utm) {
+      document.getElementById("heroCta").href = "chon-tuoi.html?" + utm;
+      document.getElementById("bottomCta").href = "chon-tuoi.html?" + utm;
+    }
+
+    const grid = document.getElementById("homeZodiacGrid");
+    Object.values(ZODIAC_DATA).forEach((z) => {
+      const a = document.createElement("a");
+      a.className = "zodiac-btn";
+      a.href = "ban-menh.html?tuoi=" + z.slug + utmSuffix;
+      a.innerHTML = `
+        <div class="z-icon">${z.icon}</div>
+        <div class="z-name">Tuổi ${z.name}</div>
+        <div class="z-years">${z.buddha.replace(" Bồ Tát", "")}</div>
+        <span class="z-tag ${z.tagMild ? "mild" : ""}">${z.tag2027}</span>
+      `;
+      grid.appendChild(a);
+    });
+  </script>
+</body>
+</html>

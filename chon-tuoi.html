@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xem Bản Mệnh 2027 Theo 12 Con Giáp | PBM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">✦ PBM • LUẬN GIẢI 2027</div>
+      <span style="font-size:12px; color:var(--text-dim);">Năm Đinh Mùi</span>
+    </header>
+
+    <section class="section text-center" style="padding-bottom:10px;">
+      <span class="badge badge-warn">LƯU TÂM VẬN TRÌNH ĐINH MÙI 2027</span>
+      <h1 class="title-main">Chọn Tuổi Của Bạn Để Xem<br/>Vận Trình & Vị Phật Độ Mệnh 2027</h1>
+      <p class="muted" style="font-size:13.5px;">
+        Mỗi con giáp có một vị Phật Bản Mệnh riêng. Bấm chọn đúng tuổi của bạn bên dưới để xem chi tiết những điều cần lưu tâm trong năm Đinh Mùi 2027:
+      </p>
+    </section>
+
+    <section class="section" style="padding-top:6px;">
+      <div id="zodiacGrid" class="zodiac-grid"></div>
+    </section>
+
+    <section class="section" style="padding-top:4px;">
+      <div class="card text-center" style="font-size:12.5px; color:var(--text-muted);">
+        ✦ Đặc biệt lưu ý các tuổi <strong class="gold">Mùi, Sửu, Tuất, Tý</strong> trong năm Đinh Mùi 2027 nên xem kỹ phần hóa giải và giữ tâm bình an.
+      </div>
+    </section>
+
+    <footer class="footer" style="padding-bottom:32px;">
+      <div>PBM — Phật Bản Mệnh • Tra cứu hoàn toàn miễn phí</div>
+    </footer>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/pixel.js"></script>
+  <script>
+    PBM_Pixel.init(PBM_CONFIG.PIXEL_ID);
+    const utm = getUtmQueryString();
+    const utmSuffix = utm ? "&" + utm : "";
+
+    const grid = document.getElementById("zodiacGrid");
+    Object.values(ZODIAC_DATA).forEach((z) => {
+      const a = document.createElement("a");
+      a.className = "zodiac-btn";
+      a.href = "ban-menh.html?tuoi=" + z.slug + utmSuffix;
+      a.innerHTML = `
+        <div class="z-icon">${z.icon}</div>
+        <div class="z-name">Tuổi ${z.name}</div>
+        <div class="z-years">${z.years}</div>
+        <span class="z-tag ${z.tagMild ? "mild" : ""}">${z.tag2027}</span>
+      `;
+      grid.appendChild(a);
+    });
+  </script>
+</body>
+</html>

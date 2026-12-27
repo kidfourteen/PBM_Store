@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản Mệnh 2027 & Phật Độ Mệnh | PBM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Topbar tối giản: KHÔNG có nút về Trang chủ hay Facebook, chỉ có nút Chọn lại tuổi -->
+    <header class="topbar">
+      <div class="topbar-brand" id="topLabel">✦ BẢN MỆNH TUỔI SỬU</div>
+      <a id="btnBackZodiac" href="chon-tuoi.html" class="btn-switch">Chọn lại tuổi ↺</a>
+    </header>
+
+    <!-- =========================================================
+         CHẶNG 1: TÂM LÝ LƯU TÂM BẢN MỆNH 2027 (PHƯƠNG ÁN A)
+         ========================================================= -->
+    <section class="section">
+      <span class="badge badge-warn" id="tag2027">LƯU TÂM ĐINH MÙI 2027</span>
+      <h1 class="title-main" id="headline">...</h1>
+
+      <!-- Phương án A: Nhá ảnh vị Phật bản mệnh nhỏ gọn ngay đầu trang -->
+      <div class="teaser-card">
+        <img id="teaserImg" class="teaser-thumb" src="" alt="Phật Bản Mệnh" />
+        <div class="teaser-info">
+          <h3 id="teaserBuddha">...</h3>
+          <p>Vị Phật Bản Mệnh hộ trì riêng cho người <strong class="gold" id="teaserAge">...</strong> — Gàu Đồng Nguyên Khối PBM.</p>
+        </div>
+      </div>
+
+      <p id="introText" style="font-size:14.5px; color:var(--text-main); margin-bottom:14px;"></p>
+
+      <div class="card">
+        <div class="serif gold" style="font-size:15.5px; margin-bottom:8px;">3 điều người <span id="warnAge"></span> cần đặc biệt cẩn trọng năm 2027:</div>
+        <ul class="warn-list" id="warnList"></ul>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- =========================================================
+         CHẶNG 2: SÁNG TỎ — TẠI SAO LÀ PHẬT BẢN MỆNH & GÀU ĐỒNG PBM
+         ========================================================= -->
+    <section class="section">
+      <span class="badge">HƯỚNG HÓA GIẢI & AN NHIÊN</span>
+      <h2 class="title-sec">Vì Sao Nên Mang Theo Vị Phật Bản Mệnh Đúng Tuổi?</h2>
+      <div class="card" style="border-color: var(--border-gold-strong);">
+        <p id="solutionText" style="font-size:14.5px; color:var(--text-main);"></p>
+      </div>
+
+      <h2 class="title-sec" style="margin-top:20px;">Vì Sao Khách Hữu Duyên Chọn Gàu Đồng Nguyên Khối PBM?</h2>
+      <p class="muted" style="font-size:13.5px; margin-bottom:14px;">
+        Khác với các dòng mặt đá phổ thông dễ nứt vỡ, pháp khí PBM được chế tác thủ công từ đồng nguyên khối, mang vẻ trang nghiêm và bền bỉ theo năm tháng:
+      </p>
+
+      <div id="storyList"></div>
+
+      <a href="#orderSection" class="cta-btn" style="margin-top:10px;">XEM GIÁ & THỈNH PHẬT BẢN MỆNH →</a>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- =========================================================
+         CHẶNG 3: CHỐT ĐƠN — GALLERY 1:1 + GIÁ 389K + 7 QUÀ + FORM
+         ========================================================= -->
+    <section class="section" id="orderSection">
+      <span class="badge badge-emerald">PHÁP KHÍ CHÍNH THỨC • ĐỒNG NGUYÊN KHỐI</span>
+      <h2 class="title-sec" id="productTitle">Mặt Phật Bản Mệnh Gàu Đồng Nguyên Khối</h2>
+
+      <!-- Gallery 1:1 -->
+      <div class="gallery-main-wrap">
+        <img id="galleryMain" src="" alt="Sản phẩm PBM" />
+        <div class="gallery-counter" id="galleryCounter">1 / 6</div>
+      </div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+
+      <!-- Giá duy nhất 389.000đ -->
+      <div class="price-box">
+        <div>
+          <span class="price-now" id="priceNow">389.000đ</span>
+          <span class="price-old" id="priceOld">780.000đ</span>
+        </div>
+        <div class="price-ship">✓ FREESHIP TOÀN QUỐC</div>
+      </div>
+
+      <!-- 7 Quà tặng & Cam kết -->
+      <div class="card">
+        <div class="serif gold" style="font-size:15.5px; margin-bottom:6px;">🎁 Trọn Bộ Thỉnh Pháp Khí PBM Bao Gồm:</div>
+        <ul class="gift-list" id="giftList"></ul>
+      </div>
+
+      <!-- Phương án A: 1 dòng tóm tắt uy tín ngay trên Form -->
+      <div class="trust-strip">
+        <span>★★★★★</span>
+        <span><strong>4.9/5</strong> từ <strong>1.240+</strong> khách hữu duyên đã thỉnh PBM</span>
+      </div>
+
+      <!-- Form Đặt Hàng 3 Trường -->
+      <div class="card" id="formCard" style="border-color: var(--gold);">
+        <h3 class="serif gold text-center" style="font-size:18px; margin-bottom:4px;">ĐĂNG KÝ THỈNH PHẬT BẢN MỆNH</h3>
+        <p class="muted text-center" style="font-size:12.5px; margin-bottom:14px;">Kiểm tra đúng vị Phật theo tuổi trước khi thanh toán — Không cần đặt cọc</p>
+
+        <div class="order-summary-row">
+          <div>
+            <div style="font-weight:700; color:var(--gold-light);" id="sumProduct">...</div>
+            <div style="font-size:12px; color:var(--text-muted);">Gàu Đồng Nguyên Khối + 7 Quà Tặng • 389.000đ</div>
+          </div>
+          <a id="btnChangeInForm" href="chon-tuoi.html" style="font-size:12px; color:var(--gold); text-decoration:underline; white-space:nowrap; margin-left:8px;">Đổi tuổi</a>
+        </div>
+
+        <form id="orderForm">
+          <div class="form-group">
+            <label class="form-label" for="inpName">Họ và tên của bạn *</label>
+            <input class="form-input" id="inpName" name="name" type="text" required placeholder="VD: Nguyễn Văn An" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inpPhone">Số điện thoại nhận hàng *</label>
+            <input class="form-input" id="inpPhone" name="phone" type="tel" required placeholder="VD: 0912345678" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inpAddress">Địa chỉ nhận hàng *</label>
+            <input class="form-input" id="inpAddress" name="address" type="text" required placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh..." />
+          </div>
+          <button type="submit" id="btnSubmit" class="cta-btn" style="margin-top:6px;">
+            XÁC NHẬN THỈNH PHẬT — 389.000Đ
+          </button>
+          <p class="muted text-center" style="font-size:11.5px; margin-top:10px;">
+            🔒 Thông tin được bảo mật tuyệt đối • Miễn phí giao hàng toàn quốc
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- =========================================================
+         CHẶNG 4: CỦNG CỐ NIỀM TIN — FEEDBACK KHÁCH HỮU DUYÊN
+         ========================================================= -->
+    <section class="section">
+      <span class="badge">CẢM NHẬN KHÁCH HỮU DUYÊN</span>
+      <h2 class="title-sec">Khách Hàng Nói Gì Khi Nhận Pháp Khí PBM?</h2>
+      <div id="feedbackList"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="serif gold" style="font-size:14px; margin-bottom:4px;">PBM — PHẬT BẢN MỆNH</div>
+      <div>Đồng nguyên khối • Bảo hành 1 đổi 1 • Freeship toàn quốc</div>
+    </footer>
+
+    <!-- Sticky Bottom CTA (tự ẩn khi cuộn tới Form) -->
+    <div class="sticky-bar" id="stickyBar">
+      <div>
+        <div class="sticky-price">389.000đ</div>
+        <div class="sticky-sub">Freeship + Tặng 7 món</div>
+      </div>
+      <button type="button" class="cta-btn sticky-cta" id="stickyBtn">THỈNH NGAY →</button>
+    </div>
+
+    <!-- Modal Xác Nhận Thành Công -->
+    <div class="modal-backdrop" id="successModal">
+      <div class="modal-box">
+        <div style="font-size:42px; margin-bottom:8px;">🙏</div>
+        <h3 class="serif gold" style="font-size:20px; margin-bottom:8px;">Đăng Ký Thỉnh Phật Thành Công!</h3>
+        <p style="font-size:14px; color:var(--text-main); margin-bottom:14px;">
+          PBM đã tiếp nhận thông tin thỉnh <strong class="gold" id="modalBuddha"></strong> cho bạn. Nhân viên sẽ liên hệ xác nhận và gửi hàng miễn phí tận nơi.
+        </p>
+        <div style="font-size:12.5px; color:#6ee7b7; margin-bottom:18px;">
+          ✓ Kiểm tra đúng mẫu trước khi thanh toán (389.000đ)
+        </div>
+        <button type="button" class="cta-btn" onclick="document.getElementById('successModal').classList.remove('open')">ĐÓNG THÔNG BÁO</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/pixel.js"></script>
+  <script>
+    // 1. Lấy tuổi từ URL (?tuoi=suu), mặc định 'suu'
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("tuoi") || "suu";
+    const z = ZODIAC_DATA[slug] || ZODIAC_DATA["suu"];
+
+    // Giữ UTM khi bấm Chọn lại tuổi
+    const utm = getUtmQueryString();
+    const backUrl = "chon-tuoi.html" + (utm ? "?" + utm : "");
+    document.getElementById("btnBackZodiac").href = backUrl;
+    document.getElementById("btnChangeInForm").href = backUrl;
+
+    // 2. Khởi tạo Pixel & bắn ViewContent
+    PBM_Pixel.init(PBM_CONFIG.PIXEL_ID);
+    PBM_Pixel.trackViewContent(z);
+
+    // 3. Render nội dung theo tuổi
+    document.title = `Tuổi ${z.name} Năm 2027 & ${z.buddha} | PBM`;
+    document.getElementById("topLabel").textContent = `✦ BẢN MỆNH TUỔI ${z.name.toUpperCase()}`;
+    document.getElementById("tag2027").textContent = `NĂM ĐINH MÙI 2027 • ${z.tag2027.toUpperCase()}`;
+    document.getElementById("headline").textContent = z.headline;
+    document.getElementById("teaserBuddha").textContent = z.buddha;
+    document.getElementById("teaserAge").textContent = "Tuổi " + z.name;
+    document.getElementById("introText").textContent = z.intro;
+    document.getElementById("warnAge").textContent = "Tuổi " + z.name;
+    document.getElementById("solutionText").textContent = z.solution;
+    document.getElementById("productTitle").textContent = `${z.buddha} (Tuổi ${z.name}) — Gàu Đồng Nguyên Khối`;
+    document.getElementById("sumProduct").textContent = `${z.buddha} (Tuổi ${z.name})`;
+    document.getElementById("priceNow").textContent = PBM_CONFIG.PRICE_TEXT;
+    document.getElementById("priceOld").textContent = PBM_CONFIG.OLD_PRICE_TEXT;
+
+    const teaserImg = document.getElementById("teaserImg");
+    teaserImg.src = z.img;
+    teaserImg.onerror = () => { teaserImg.src = pbmFallbackImg(z.buddha); };
+
+    // Warnings
+    const warnList = document.getElementById("warnList");
+    z.warnings.forEach((w) => {
+      const li = document.createElement("li");
+      li.textContent = w;
+      warnList.appendChild(li);
+    });
+
+    // Story Cards
+    const storyList = document.getElementById("storyList");
+    PBM_COMMON_IMAGES.forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "story-card";
+      div.innerHTML = `
+        <img src="${item.src}" alt="${item.title}" onerror="this.src=pbmFallbackImg('${item.title}')" />
+        <div class="story-body">
+          <h4>${item.title}</h4>
+          <p>${item.desc}</p>
+        </div>
+      `;
+      storyList.appendChild(div);
+    });
+
+    // Gallery 1:1 (Ảnh vị Phật theo tuổi + 5 ảnh cận cảnh chung)
+    const galleryItems = [
+      { src: z.img, alt: z.buddha },
+      ...PBM_COMMON_IMAGES.map((c) => ({ src: c.src, alt: c.title }))
+    ];
+    let currentSlide = 0;
+    const gMain = document.getElementById("galleryMain");
+    const gCounter = document.getElementById("galleryCounter");
+    const gThumbs = document.getElementById("galleryThumbs");
+
+    function setSlide(idx) {
+      currentSlide = idx;
+      gMain.src = galleryItems[idx].src;
+      gMain.onerror = () => { gMain.src = pbmFallbackImg(galleryItems[idx].alt); };
+      gCounter.textContent = `${idx + 1} / ${galleryItems.length}`;
+      document.querySelectorAll(".gallery-thumb").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+    }
+
+    galleryItems.forEach((it, idx) => {
+      const img = document.createElement("img");
+      img.className = "gallery-thumb" + (idx === 0 ? " active" : "");
+      img.src = it.src;
+      img.alt = it.alt;
+      img.onerror = () => { img.src = pbmFallbackImg(it.alt); };
+      img.onclick = () => setSlide(idx);
+      gThumbs.appendChild(img);
+    });
+    setSlide(0);
+
+    // 7 Quà tặng
+    const giftList = document.getElementById("giftList");
+    PBM_GIFTS.forEach((g) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="gift-check">✓</span><span>${g}</span>`;
+      giftList.appendChild(li);
+    });
+
+    // Feedbacks
+    const fbList = document.getElementById("feedbackList");
+    PBM_FEEDBACKS.forEach((fb) => {
+      const div = document.createElement("div");
+      div.className = "fb-card";
+      div.innerHTML = `
+        <div class="fb-head">
+          <div class="fb-name">${fb.name}</div>
+          <div class="fb-stars">★★★★★</div>
+        </div>
+        <div class="fb-meta">${fb.meta}</div>
+        <div class="fb-text">"${fb.text}"</div>
+      `;
+      fbList.appendChild(div);
+    });
+
+    // Sticky Bar tự ẩn khi cuộn tới Form
+    const stickyBar = document.getElementById("stickyBar");
+    const formCard = document.getElementById("formCard");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          stickyBar.classList.toggle("hidden", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(formCard);
+
+    document.getElementById("stickyBtn").addEventListener("click", () => {
+      formCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => document.getElementById("inpName").focus(), 450);
+    });
+
+    // Bắn InitiateCheckout khi khách chạm vào ô SĐT
+    document.getElementById("inpPhone").addEventListener("focus", () => {
+      PBM_Pixel.trackInitiateCheckout(z);
+    });
+
+    // Submit Form → Google Sheets + Telegram + Pixel Purchase (389.000đ, chống trùng)
+    const orderForm = document.getElementById("orderForm");
+    const btnSubmit = document.getElementById("btnSubmit");
+
+    orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("inpName").value.trim();
+      const phone = document.getElementById("inpPhone").value.trim();
+      const address = document.getElementById("inpAddress").value.trim();
+
+      if (phone.replace(/\D/g, "").length < 9) {
+        alert("Vui lòng nhập đúng số điện thoại nhận hàng (ít nhất 9 số).");
+        return;
+      }
+
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "ĐANG GỬI ĐĂNG KÝ...";
+
+      const payload = {
+        brand: PBM_CONFIG.BRAND_SHORT,
+        name,
+        phone,
+        address,
+        zodiac: "Tuổi " + z.name,
+        buddha: z.buddha,
+        price: PBM_CONFIG.PRICE,
+        utm: utm || "direct",
+        page_url: window.location.href,
+        created_at: new Date().toLocaleString("vi-VN")
+      };
+
+      try {
+        if (PBM_CONFIG.WEBHOOK_URL && PBM_CONFIG.WEBHOOK_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEBAPP_URL") {
+          await fetch(PBM_CONFIG.WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+        // Bắn sự kiện Purchase 389.000đ (có chống đếm trùng)
+        PBM_Pixel.trackPurchaseOnce(phone, z);
+
+        document.getElementById("modalBuddha").textContent = `${z.buddha} (Tuổi ${z.name})`;
+        document.getElementById("successModal").classList.add("open");
+        orderForm.reset();
+      } catch (err) {
+        alert("Có lỗi kết nối tạm thời, vui lòng thử bấm lại hoặc gọi hotline.");
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "XÁC NHẬN THỈNH PHẬT — 389.000Đ";
+      }
+    });
+  </script>
+</body>
+</html>
