@@ -41,7 +41,7 @@ const PBM_DETAIL_SECTIONS = [
   },
   {
     title: "02. Mặt Lưng Hoa Sen & Viền Mây Cuộn",
-    desc: "Mặt sau chạm nổi hoa sen mạ vàng trên nền đồng nhám cổ, cạnh bên chạm lọng hoa văn mây cuộn tỉ mỉ. Bạn có thể thêm nhiều ảnh mat-sau-1, mat-sau-2 vào đây.",
+    desc: "Mặt sau chạm nổi hoa sen mạ vàng trên nền đồng nhám cổ, cạnh bên chạm lọng hoa văn mây cuộn tỉ mỉ.",
     images: [
       "assets/images/mat-sau-1.webp",
       "assets/images/mat-sau-2.webp"
