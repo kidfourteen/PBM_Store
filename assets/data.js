@@ -32,27 +32,29 @@ const PBM_VALUE_ITEMS = [
 // =========================================================================
 const PBM_DETAIL_SECTIONS = [
   {
-    title: "01. Chạm Khắc Nổi 3D & Viền Đá Lục Bảo",
-    desc: "Khung gàu đúc đồng nguyên khối có bản lề đóng mở chắc chắn. Bên trong tôn tượng Phật mạ vàng sắc nét, viền đính đá xanh lục bảo thủ công.",
+    title: "01. Mặt Trước Mở Nắp Bản Lề & Tôn Tượng Chạm Nổi",
+    desc: "Khung gàu đúc đồng nguyên khối có bản lề đóng mở chắc chắn. Bên trong tôn tượng Phật mạ vàng sắc nét, viền đính đá xanh lục bảo, cầm chắc tay và vừa vặn khi đeo.",
     images: [
-      "assets/images/chi-tiet-1.webp",
-      "assets/images/thong-so.webp"
+      "assets/images/open1.webp",
+      "assets/images/open2.webp"
     ]
   },
   {
-    title: "02. Mặt Lưng Hoa Sen & Viền Mây Cuộn",
-    desc: "Mặt sau chạm nổi hoa sen mạ vàng trên nền đồng nhám cổ, cạnh bên chạm lọng hoa văn mây cuộn tỉ mỉ.",
+    title: "02. Mặt Sau Chạm Hoa Sen & Viền Mây Cuộn",
+    desc: "Mặt lưng chạm nổi hoa sen mạ vàng trên nền đồng nhám cổ, cạnh bên chạm lọng hoa văn mây cuộn tỉ mỉ.",
     images: [
-      "assets/images/mat-sau-1.webp",
-      "assets/images/mat-sau-2.webp"
+      "assets/images/matsau1.webp",
+      "assets/images/matsau2.webp"
     ]
   },
   {
-    title: "03. Đủ 8 Vị Phật Bản Mệnh & Trọn Bộ Quà Tặng",
-    desc: "Mỗi con giáp tương ứng đúng một vị Phật độ mệnh riêng. Khi nhận hàng, bạn mở hộp kiểm tra đúng tượng vị Phật theo tuổi rồi mới thanh toán.",
+    title: "03. Tổng Hợp 8 Vị Phật Bản Mệnh & Dáng Đeo Thực Tế",
+    desc: "Đủ 8 vị Phật độ mệnh cho 12 con giáp, đeo gọn đẹp trên mọi trang phục hằng ngày. Khi nhận hàng, bạn mở hộp kiểm tra đúng vị Phật theo tuổi rồi mới thanh toán.",
     images: [
-      "assets/images/bo-8-vi.webp",
-      "assets/images/qua-tang-1.webp"
+      "assets/images/nen2.webp",
+      "assets/images/nen4.webp",
+      "assets/images/nen5.webp",
+      "assets/images/nen3.webp"
     ]
   }
 ];

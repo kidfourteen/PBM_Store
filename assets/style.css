@@ -546,3 +546,23 @@ h2.h-sec {
   color: var(--ink-light);
   background: var(--bg-page);
 }
+
+
+/* Hero Banner with Real Wearing Photo (nen1.webp) */
+.hero-banner-bg {
+  position: relative;
+  padding: 52px 18px 28px;
+  background-color: var(--bg-studio);
+  background-image: linear-gradient(180deg, rgba(14, 12, 10, 0.45) 0%, rgba(14, 12, 10, 0.82) 65%, rgba(14, 12, 10, 0.98) 100%), url('images/nen1.webp');
+  background-size: cover;
+  background-position: center 22%;
+  color: #f5efe6;
+}
+.hero-banner-bg h1.h-main {
+  color: #f5efe6;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+.hero-banner-bg p {
+  color: #e5ddd3;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+}
