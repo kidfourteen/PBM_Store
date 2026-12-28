@@ -17,18 +17,35 @@
 
     <section class="hero-banner-bg text-center" style="padding:36px 16px 24px;">
       <div class="kicker" style="color:var(--bronze-light);">TRA CỨU BẢN MỆNH ĐINH MÙI 2027</div>
-      <h1 class="h-main" style="font-size:22px;">Chọn Tuổi Của Bạn Để Xem Vận Trình & Vị Phật Độ Mệnh</h1>
+      <h1 class="h-main" style="font-size:22px;">Chọn Tuổi Của Bạn Để Xem Vận Trình &amp; Vị Phật Độ Mệnh</h1>
       <p style="font-size:13.5px;">
         Mỗi con giáp ứng với một vị Phật Bản Mệnh riêng. Bấm chọn tuổi bên dưới để xem chi tiết năm 2027.
       </p>
     </section>
 
-    <section class="sec-light" style="padding-top:16px;">
-      <div id="zodiacGrid" class="zodiac-grid" style="margin-top:0;"></div>
-
-      <div class="callout-box" style="margin-top:18px; font-size:13px;">
-        <strong>Lưu ý năm Đinh Mùi 2027:</strong> Các tuổi <strong style="color:var(--lacquer);">Mùi, Sửu, Tuất, Tý</strong> phạm Thái Tuế nên xem kỹ phần lưu tâm và hướng giữ tâm bình an.
+    <section class="sec-light" style="padding-top:12px;">
+      <!-- Thanh cảnh báo Thái Tuế 2027 -->
+      <div class="alert-banner" style="margin-top:4px;">
+        <svg class="alert-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <div>
+          <strong>Cảnh báo năm Đinh Mùi 2027:</strong> 4 tuổi <strong>Tý, Sửu, Mùi, Tuất</strong> phạm Thái Tuế — Bấm vào tuổi của bạn để xem ngay lưu tâm &amp; cách hóa giải.
+        </div>
       </div>
+
+      <!-- Dòng nhắc chạm có mũi tên nhún -->
+      <div class="tap-prompt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <polyline points="19 12 12 19 5 12"/>
+        </svg>
+        <span>Chạm vào tuổi của bạn bên dưới để xem luận giải 2027</span>
+      </div>
+
+      <div id="zodiacGrid" class="zodiac-grid" style="margin-top:0;"></div>
     </section>
 
     <footer class="footer" style="padding-bottom:32px;">
@@ -43,15 +60,23 @@
     const utm = getUtmQueryString();
     const utmSuffix = utm ? "&" + utm : "";
 
+    const warnSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+
     const grid = document.getElementById("zodiacGrid");
     Object.values(ZODIAC_DATA).forEach((z) => {
+      const isDanger = !z.tagMild;
       const a = document.createElement("a");
-      a.className = "zodiac-tile";
+      a.className = "zodiac-tile" + (isDanger ? " danger-tile" : "");
       a.href = "ban-menh.html?tuoi=" + z.slug + utmSuffix;
       a.innerHTML = `
-        <div class="z-title">Tuổi ${z.name}</div>
-        <div class="z-years">${z.years}</div>
-        <span class="z-status ${z.tagMild ? "mild" : ""}">${z.tag2027}</span>
+        <div>
+          <div class="z-title">Tuổi ${z.name}</div>
+          <div class="z-years">${z.years}</div>
+        </div>
+        <span class="z-status ${isDanger ? "danger-badge" : "mild"}">
+          ${isDanger ? '<span class="pulse-dot"></span>' + warnSvg : ""}${z.tag2027}
+        </span>
+        <div class="z-cta-hint">${isDanger ? "Xem hóa giải →" : "Xem chi tiết →"}</div>
       `;
       grid.appendChild(a);
     });
