@@ -1009,3 +1009,276 @@ h2.h-sec {
   background: var(--bronze-light);
 }
 .benefit-points strong { color: #f3dc8b; }
+
+
+/* =========================================================
+   V2.3: CRO UPGRADES (TET URGENCY, 6-ITEM STACK, TRUST, FAQ, CHECKBOXES)
+   ========================================================= */
+
+/* Khung nhấn mạnh thời điểm cận Tết trong bài báo */
+.news-tet-box {
+  margin: 14px 0 16px;
+  padding: 12px 14px;
+  background: #fdf6e9;
+  border: 1px solid #e6cfa3;
+  border-left: 3.5px solid var(--bronze);
+  border-radius: 3px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: #3a2d18;
+}
+.news-tet-box strong { color: var(--lacquer); }
+
+/* Bảng quy đổi 6 món: hiển thị giá gạch ngang + Miễn phí rõ ràng */
+.value-table td.val-col {
+  text-align: right;
+  white-space: nowrap;
+  vertical-align: middle;
+  padding-left: 8px;
+}
+.val-strike-only {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-light);
+  text-decoration: line-through;
+}
+.val-strike-sm {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-light);
+  text-decoration: line-through;
+  line-height: 1.25;
+}
+.val-free-sm {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--jade);
+  line-height: 1.3;
+}
+.val-gift-sm {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--lacquer);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 2px 6px;
+  border-radius: 3px;
+  line-height: 1.3;
+}
+.val-item-title {
+  font-weight: 700;
+  color: var(--ink);
+  display: block;
+  line-height: 1.4;
+}
+.val-item-sub {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  display: block;
+  margin-top: 2px;
+  line-height: 1.42;
+}
+
+/* Hộp 4 Cam Kết An Tâm (Trust Grid) */
+.trust-box {
+  margin: 18px 0;
+  padding: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-top: 2.5px solid var(--bronze);
+  border-radius: 5px;
+}
+.trust-box-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.trust-item {
+  padding: 10px;
+  background: var(--bg-page);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.trust-item-head {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--lacquer);
+  margin-bottom: 3px;
+  line-height: 1.35;
+}
+.trust-item-desc {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* FAQ Accordion gọn gàng trước Form */
+.faq-wrap {
+  margin: 18px 0;
+}
+.faq-heading {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.faq-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 13px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--bronze);
+  line-height: 1;
+  flex-shrink: 0;
+}
+.faq-item[open] summary::after { content: "−"; color: var(--lacquer); }
+.faq-ans {
+  padding: 0 13px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  border-top: 1px dashed var(--line);
+  padding-top: 9px;
+}
+
+/* 3 ảnh thật có chú thích ngắn */
+.fb-photo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fb-photo-cap {
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* 2 Đánh giá xác thực nổi bật đặt ngay trên Form */
+.mini-reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.mini-review-card {
+  padding: 11px 13px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--jade);
+  border-radius: 4px;
+  font-size: 13px;
+}
+.mini-review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+  gap: 6px;
+}
+.mini-review-name {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+.mini-review-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--jade);
+  white-space: nowrap;
+}
+.mini-review-text {
+  color: var(--ink-muted);
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+/* Tùy chọn tích chọn tư vấn thêm / mua thêm mặt khác trong Form */
+.extra-options-box {
+  margin: 14px 0 14px;
+  padding: 12px;
+  background: #faf7f2;
+  border: 1px solid #dfd6c8;
+  border-radius: 5px;
+}
+.extra-options-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--bronze);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 9px;
+}
+.chk-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.chk-row:hover { background: #f2ece1; }
+.chk-row + .chk-row {
+  border-top: 1px dashed #e5dfd5;
+  margin-top: 4px;
+  padding-top: 10px;
+}
+.chk-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--lacquer);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.chk-label-main {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.38;
+}
+.chk-label-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.extra-note-wrap {
+  display: none;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e5dfd5;
+}
+.extra-note-wrap.show { display: block; }
