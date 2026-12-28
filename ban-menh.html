@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Phật Bản Mệnh 2027 | PBM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=3" />
 </head>
 <body>
   <div class="app-shell">
@@ -17,11 +17,63 @@
     </header>
 
     <!-- =========================================================
-         CHẶNG 1: HERO SẢN PHẨM 1:1 + GIÁ 389K NGAY MÀN HÌNH ĐẦU
+         CHẶNG 1: ĐẦU TRANG CHỈ HIỂN THỊ ẢNH VỊ PHẬT THEO TUỔI
          ========================================================= -->
-    <section class="hero-studio">
+    <section class="hero-pure-img" id="topBuddhaWrap">
+      <img id="topBuddhaImg" src="" alt="Phật Bản Mệnh PBM" />
+    </section>
+
+    <!-- =========================================================
+         CHẶNG 2: BÀI BÁO CẢNH BÁO VẬN HẠN NĂM ĐINH MÙI 2027
+         ========================================================= -->
+    <article class="article-section">
+      <div class="news-masthead">
+        <span class="news-cat" id="newsCat">TỬ VI &amp; BẢN MỆNH • ĐINH MÙI 2027</span>
+        <span class="news-badge-tag" id="newsTag">CẢNH BÁO</span>
+      </div>
+
+      <h1 class="news-headline" id="headline">...</h1>
+
+      <div class="news-byline">
+        <span><strong>Ban biên tập PBM</strong> • Chuyên mục Phong Thủy</span>
+        <span>Đọc trong 2 phút</span>
+      </div>
+
+      <p class="news-sapo" id="sapoText"></p>
+
+      <div id="newsBodyParas"></div>
+
+      <div class="news-alert-box">
+        <div class="news-alert-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span id="alertBoxTitle">3 Nguy Cơ Đáng Lo Ngại Năm Đinh Mùi 2027</span>
+        </div>
+        <div id="warnList"></div>
+      </div>
+
+      <blockquote class="news-pullquote" id="pullQuote"></blockquote>
+
+      <div class="news-solution-bridge">
+        <div class="news-solution-label">Vị Phật Hộ Mệnh Đúng Tuổi</div>
+        <p id="solutionText"></p>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         CHẶNG 3: PHẦN SẢN PHẨM (CHUYỂN NGUYÊN KHỐI XUỐNG DƯỚI)
+         ========================================================= -->
+    <section class="hero-studio" id="productCardSection">
+      <div class="moved-product-head">
+        <div class="kicker">PHÁP KHÍ HỘ MỆNH ĐÚNG TUỔI CỦA BẠN</div>
+        <p>Chế tác gàu đồng nguyên khối — Mở nắp kiểm tra trước khi thanh toán</p>
+      </div>
+
       <div class="hero-img-wrap" id="heroImgWrap">
-        <img id="heroMainImg" src="" alt="Phật Bản Mệnh PBM" />
+        <img id="heroMainImg" src="" alt="Mặt Phật Bản Mệnh PBM" />
       </div>
       <div class="hero-thumbs" id="heroThumbs"></div>
 
@@ -30,7 +82,7 @@
           <span id="heroTag">NĂM ĐINH MÙI 2027</span>
           <span>4.9/5 ★ (1.240+ khách hữu duyên)</span>
         </div>
-        <h1 class="h-main" id="heroTitle" style="font-size:22px; margin-bottom:4px;">...</h1>
+        <h2 class="h-main" id="heroTitle" style="font-size:22px; margin-bottom:4px; color:#f5efe6;">...</h2>
         <p style="font-size:13.5px; color:#c7bdb4;">Gàu đồng nguyên khối mở nắp bản lề • Viền đính đá xanh lục bảo • Tặng trọn bộ 7 món.</p>
 
         <div class="hero-price-row">
@@ -49,33 +101,28 @@
     </section>
 
     <!-- =========================================================
-         CHẶNG 2: LUẬN GIẢI 2027 (NỀN GIẤY SÁNG — ĐỌC CỰC DỄ)
-         ========================================================= -->
-    <section class="sec-light">
-      <div class="kicker kicker-red" id="horoKicker">LƯU TÂM NĂM ĐINH MÙI 2027</div>
-      <h2 class="h-sec" id="headline">...</h2>
-      <p id="introText" style="font-size:14.5px; color:var(--ink);"></p>
-
-      <ul class="num-list" id="warnList"></ul>
-
-      <div class="callout-box">
-        <div style="font-size:12px; font-weight:700; color:var(--bronze); text-transform:uppercase; margin-bottom:4px;">Vị Phật Hộ Mệnh Đúng Tuổi</div>
-        <div id="solutionText"></div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         CHẶNG 3: CHI TIẾT CHẾ TÁC (NỀN ĐEN LIỀN MẠCH — NHIỀU ẢNH 1:1)
+         CHẶNG 4: CẬN CẢNH CHẾ TÁC (01, 02) & LỢI ÍCH KHI THỈNH PHẬT
          ========================================================= -->
     <section class="sec-studio">
       <div class="kicker" style="color:var(--bronze-light);">CẬN CẢNH PHÁP KHÍ PBM</div>
       <h2 class="h-sec" style="margin-bottom:18px;">Tinh Xảo Từ Mặt Trước Đến Mặt Sau</h2>
       <div id="detailSections"></div>
+
+      <!-- Thay thế section "03. Tổng Hợp 8 Vị Phật..." bằng 3 nội dung lợi ích -->
+      <div class="benefits-divider">
+        <div class="benefits-header">
+          <div class="kicker" style="color:var(--bronze-light);">GIÁ TRỊ PHONG THỦY &amp; TÂM LINH</div>
+          <h2>Vì Sao Nên Thỉnh Phật Bản Mệnh Gàu Đồng Ngay Từ Đầu Năm?</h2>
+          <p>Không chỉ là món trang sức trang nghiêm bên mình, đây là điểm tựa giúp gia chủ an tâm vượt qua sóng gió, sáng suốt giữ tài và bền bỉ theo năm tháng.</p>
+        </div>
+        <div id="benefitSections"></div>
+      </div>
+
       <a href="#orderFormBox" class="cta-btn" style="margin-top:20px;">ĐĂNG KÝ THỈNH NGAY — 389.000Đ</a>
     </section>
 
     <!-- =========================================================
-         CHẶNG 4: BẢNG QUY ĐỔI 7 MÓN + ẢNH THẬT + FORM ĐẶT HÀNG
+         CHẶNG 5: BẢNG QUY ĐỔI 7 MÓN + ẢNH THẬT + FORM ĐẶT HÀNG (GIỮ NGUYÊN)
          ========================================================= -->
     <section class="sec-light" id="orderSection">
       <div class="kicker kicker-red">TRỌN BỘ ƯU ĐÃI HỮU DUYÊN</div>
@@ -138,7 +185,7 @@
     </section>
 
     <!-- =========================================================
-         CHẶNG 5: CẢM NHẬN KHÁCH HÀNG
+         CHẶNG 6: CẢM NHẬN KHÁCH HÀNG (GIỮ NGUYÊN)
          ========================================================= -->
     <section class="sec-white">
       <div class="kicker">ĐÁNH GIÁ TỪ KHÁCH ĐÃ THỈNH</div>
@@ -160,7 +207,7 @@
       <button type="button" class="cta-btn sticky-cta" id="stickyBtn">THỈNH NGAY</button>
     </div>
 
-    <!-- Lightbox phóng to ảnh 1:1 -->
+    <!-- Lightbox phóng to ảnh -->
     <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
       <img id="lightboxImg" src="" alt="Phóng to ảnh sản phẩm" />
     </div>
@@ -181,7 +228,7 @@
     </div>
   </div>
 
-  <script src="assets/data.js"></script>
+  <script src="assets/data.js?v=3"></script>
   <script src="assets/pixel.js"></script>
   <script>
     const params = new URLSearchParams(window.location.search);
@@ -204,19 +251,67 @@
       lb.classList.add("open");
     }
 
-    // Hero content
+    // CHẶNG 1: Chỉ ảnh vị Phật đúng tuổi
     document.title = `${z.buddha} (Tuổi ${z.name}) — PBM`;
     document.getElementById("topLabel").textContent = `TUỔI ${z.name.toUpperCase()} • 2027`;
+    const topBuddhaImg = document.getElementById("topBuddhaImg");
+    topBuddhaImg.src = z.img;
+    topBuddhaImg.alt = `${z.buddha} — Tuổi ${z.name}`;
+    topBuddhaImg.onerror = () => { topBuddhaImg.src = pbmFallbackImg(z.buddha); };
+    document.getElementById("topBuddhaWrap").onclick = () => openZoom(topBuddhaImg.src);
+
+    // CHẶNG 2: Bài báo cảnh báo năm 2027
+    document.getElementById("newsCat").textContent = `TỬ VI & BẢN MỆNH • TUỔI ${z.name.toUpperCase()} 2027`;
+    document.getElementById("newsCat").className = "news-cat" + (z.tagMild ? " mild-cat" : "");
+    document.getElementById("newsTag").textContent = z.tag2027.toUpperCase();
+    document.getElementById("headline").textContent = z.headline;
+    document.getElementById("sapoText").textContent = z.sapo;
+    document.getElementById("alertBoxTitle").textContent = `3 Nguy Cơ Tuổi ${z.name} Cần Đề Phòng Năm 2027`;
+    document.getElementById("pullQuote").textContent = z.pullQuote;
+    document.getElementById("solutionText").textContent = z.solution;
+
+    const bodyParas = document.getElementById("newsBodyParas");
+    (z.bodyParas || []).forEach((txt, i) => {
+      const p = document.createElement("p");
+      p.className = "news-para" + (i === 0 ? " news-para-lead" : "");
+      p.textContent = txt;
+      bodyParas.appendChild(p);
+    });
+
+    const warnList = document.getElementById("warnList");
+    z.warnings.forEach((w, i) => {
+      const div = document.createElement("div");
+      div.className = "news-alert-item";
+      if (typeof w === "object") {
+        div.innerHTML = `
+          <div class="news-alert-num">0${i + 1}</div>
+          <div>
+            <div class="news-alert-title">${w.title}</div>
+            <div class="news-alert-desc">${w.desc}</div>
+          </div>
+        `;
+      } else {
+        div.innerHTML = `
+          <div class="news-alert-num">0${i + 1}</div>
+          <div class="news-alert-desc">${w}</div>
+        `;
+      }
+      warnList.appendChild(div);
+    });
+
+    // CHẶNG 3: Khối sản phẩm chuyển xuống dưới
     document.getElementById("heroTag").textContent = `NĂM 2027 • ${z.tag2027.toUpperCase()}`;
     document.getElementById("heroTitle").textContent = `${z.buddha} — Tuổi ${z.name}`;
     document.getElementById("priceNow").textContent = PBM_CONFIG.PRICE_TEXT;
     document.getElementById("priceOld").textContent = PBM_CONFIG.OLD_PRICE_TEXT;
     document.getElementById("sumProduct").textContent = `${z.buddha} (Tuổi ${z.name})`;
 
-    // Hero Gallery (Ảnh vị Phật theo tuổi + các ảnh đại diện từ detail sections)
     const heroGallery = [
+      { src: "assets/images/nen2.webp", alt: "Dáng đeo thực tế" },
       { src: z.img, alt: z.buddha },
-      ...PBM_DETAIL_SECTIONS.flatMap((s) => s.images.slice(0, 1).map((img) => ({ src: img, alt: s.title })))
+      { src: "assets/images/open1.webp", alt: "Mặt trước mở nắp" },
+      { src: "assets/images/matsau1.webp", alt: "Mặt sau hoa sen" },
+      { src: "assets/images/nen4.webp", alt: "Chi tiết mạ vàng" }
     ];
     const heroMainImg = document.getElementById("heroMainImg");
     const heroThumbs = document.getElementById("heroThumbs");
@@ -239,20 +334,7 @@
     });
     setHeroImg(0);
 
-    // Horoscope section
-    document.getElementById("horoKicker").textContent = `LƯU TÂM NĂM 2027 • ${z.tag2027.toUpperCase()}`;
-    document.getElementById("headline").textContent = z.headline;
-    document.getElementById("introText").textContent = z.intro;
-    document.getElementById("solutionText").textContent = z.solution;
-
-    const warnList = document.getElementById("warnList");
-    z.warnings.forEach((w, i) => {
-      const li = document.createElement("li");
-      li.innerHTML = `<span class="num-idx">0${i + 1}</span><span>${w}</span>`;
-      warnList.appendChild(li);
-    });
-
-    // Multi-Image Detail Sections (1:1 uncropped, 1-col or 2-col grid)
+    // CHẶNG 4A: Cận cảnh chế tác (01 & 02)
     const detailContainer = document.getElementById("detailSections");
     PBM_DETAIL_SECTIONS.forEach((sec) => {
       const block = document.createElement("div");
@@ -269,7 +351,26 @@
       detailContainer.appendChild(block);
     });
 
-    // Value Breakdown Table
+    // CHẶNG 4B: Lợi ích khi thỉnh Phật (Thay thế mục 03 cũ)
+    const benefitContainer = document.getElementById("benefitSections");
+    PBM_BENEFIT_SECTIONS.forEach((b) => {
+      const card = document.createElement("div");
+      card.className = "benefit-card";
+      const parasHtml = b.paragraphs.map((p) => `<p class="benefit-para">${p}</p>`).join("");
+      const pointsHtml = b.points.map((pt) => `<li>${pt}</li>`).join("");
+      card.innerHTML = `
+        <span class="benefit-tag">${b.tag}</span>
+        <h3>${b.title}</h3>
+        <div class="benefit-img-wrap" onclick="openZoom('${b.img}')">
+          <img src="${b.img}" alt="${b.alt}" onerror="this.src=pbmFallbackImg('${b.alt}')" />
+        </div>
+        ${parasHtml}
+        <ul class="benefit-points">${pointsHtml}</ul>
+      `;
+      benefitContainer.appendChild(card);
+    });
+
+    // CHẶNG 5: Bảng quy đổi 7 món (GIỮ NGUYÊN)
     const vTable = document.getElementById("valueTable");
     PBM_VALUE_ITEMS.forEach((item) => {
       const tr = document.createElement("tr");
@@ -280,7 +381,7 @@
       vTable.appendChild(tr);
     });
 
-    // Feedback Photos Strip
+    // Feedback Photos Strip (GIỮ NGUYÊN)
     const fbStrip = document.getElementById("fbPhotoStrip");
     PBM_FEEDBACK_PHOTOS.forEach((src, i) => {
       const img = document.createElement("img");
@@ -291,7 +392,7 @@
       fbStrip.appendChild(img);
     });
 
-    // Feedback Text List
+    // Feedback Text List (GIỮ NGUYÊN)
     const fbList = document.getElementById("feedbackList");
     PBM_FEEDBACKS.forEach((fb) => {
       const div = document.createElement("div");
