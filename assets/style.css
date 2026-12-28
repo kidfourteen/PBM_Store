@@ -1282,3 +1282,263 @@ h2.h-sec {
   border-top: 1px solid #e5dfd5;
 }
 .extra-note-wrap.show { display: block; }
+
+
+/* =========================================================
+   V2.4: GOLD HIGHLIGHT FOR 8 ZODIACS, LIGHT BENEFITS, HOTLINE/ZALO
+   ========================================================= */
+
+@keyframes pulseGoldGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(202, 138, 4, 0.26);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(202, 138, 4, 0);
+  }
+}
+
+@keyframes goldShimmer {
+  0% { background-position: -150% 0; }
+  100% { background-position: 250% 0; }
+}
+
+/* 8 tuổi còn lại: Highlight Vàng Kim Tài Lộc kích thích tò mò & ham muốn */
+.zodiac-tile.gold-tile {
+  background: linear-gradient(180deg, #fffdf7 0%, #fef6df 100%);
+  border: 1.5px solid #cfa04a;
+  animation: pulseGoldGlow 2.8s infinite;
+}
+.zodiac-tile.gold-tile:hover,
+.zodiac-tile.gold-tile:active {
+  border-color: #b45309;
+  transform: translateY(-2px);
+}
+.zodiac-tile.gold-tile .z-title {
+  color: #78350f;
+}
+.zodiac-tile.gold-tile .z-years {
+  color: #7c5c2b;
+}
+
+/* Nhãn Vàng Kim Hổ Phách có ánh lướt nhẹ (shimmer) & icon tia sáng */
+.z-status.gold-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: linear-gradient(110deg, #a16207 0%, #ca8a04 42%, #eab308 50%, #ca8a04 58%, #a16207 100%);
+  background-size: 220% 100%;
+  animation: goldShimmer 3.6s linear infinite;
+  color: #ffffff;
+  border: none;
+  padding: 3px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15px;
+  text-shadow: 0 1px 2px rgba(92, 48, 4, 0.35);
+}
+.z-status.gold-badge svg {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+.zodiac-tile.gold-tile .z-cta-hint {
+  color: #92400e;
+  font-weight: 700;
+}
+
+/* Chú thích 2 nhóm màu ngay trên lưới chọn tuổi */
+.legend-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.legend-dot.red { background: var(--lacquer); }
+.legend-dot.gold { background: #ca8a04; }
+
+/* Chặng 4B: Chuyển 3 bài lợi ích sang nền giấy sáng dễ đọc cho người lớn tuổi */
+.sec-benefits-light {
+  padding: 26px 16px;
+  background: #f8f4ec;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.benefits-header-light {
+  margin-bottom: 18px;
+}
+.benefits-header-light h2 {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.32;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.benefits-header-light p {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.62;
+}
+
+.benefit-card-light {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-top: 2.5px solid var(--bronze);
+  border-radius: 6px;
+  padding: 16px 14px;
+  margin-bottom: 16px;
+}
+.benefit-card-light:last-child {
+  margin-bottom: 0;
+}
+.benefit-tag-light {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--bronze);
+  margin-bottom: 6px;
+}
+.benefit-card-light h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.benefit-img-light {
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #14110f;
+  margin-bottom: 12px;
+  cursor: zoom-in;
+}
+.benefit-img-light img {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: center 38%;
+  display: block;
+}
+.benefit-para-light {
+  font-size: 14px;
+  line-height: 1.68;
+  color: #292524;
+  margin-bottom: 10px;
+}
+.benefit-para-light strong {
+  color: #141210;
+}
+.benefit-points-light {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 11px 12px;
+  background: #faf7f0;
+  border-left: 3px solid var(--bronze);
+  border-radius: 0 4px 4px 0;
+}
+.benefit-points-light li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: #3f3a34;
+  margin-bottom: 7px;
+}
+.benefit-points-light li:last-child { margin-bottom: 0; }
+.benefit-points-light li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lacquer);
+}
+.benefit-points-light strong { color: var(--ink); }
+
+/* Thanh gọi Hotline & nhắn Zalo nhanh (cho tệp khách 40-60 tuổi) */
+.quick-contact-box {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed #d6cfc5;
+  text-align: center;
+}
+.quick-contact-label {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+.quick-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.btn-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.btn-contact:hover { opacity: 0.9; }
+.btn-contact svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.btn-call {
+  background: #fdf6e9;
+  border: 1.5px solid var(--bronze);
+  color: #6b4c16;
+}
+.btn-zalo {
+  background: #eff6ff;
+  border: 1.5px solid #0068ff;
+  color: #0052cc;
+}
+
+/* Footer uy tín có Hotline / Zalo thật */
+.footer-hotline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0 8px;
+}
+.footer-hotline a {
+  color: var(--lacquer);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 13px;
+}
+.footer-hotline a.zalo-link {
+  color: #0052cc;
+}
