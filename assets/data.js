@@ -1,12 +1,12 @@
 // =========================================================================
-// CẤU HÌNH CHUNG PBM - PHẬT BẢN MỆNH (V2.2)
+// CẤU HÌNH CHUNG PBM - PHẬT BẢN MỆNH (V2.3)
 // =========================================================================
 const PBM_CONFIG = {
   BRAND_NAME: "PBM — Phật Bản Mệnh",
   BRAND_SHORT: "PBM",
   PRICE: 389000,
   PRICE_TEXT: "389.000đ",
-  OLD_PRICE_TEXT: "790.000đ",
+  OLD_PRICE_TEXT: "913.000đ",
   HOTLINE: "09xx.xxx.xxx",
 
   // 1. Dán Facebook Pixel ID của bạn vào đây:
@@ -16,15 +16,85 @@ const PBM_CONFIG = {
   WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbyaz385SmCgF65dR9W18hGvklpvBXD8tvsvLsupWQKHlpmBl-qPGVh3p1Wsk8NYvAZX/exec"
 };
 
-// Bảng quy đổi giá trị 7 món (GIỮ NGUYÊN)
+// Bảng quy đổi giá trị: Mua 1 Tặng 5 — Nhận đủ 6 món chỉ 389.000đ
 const PBM_VALUE_ITEMS = [
-  { name: "01 Mặt Phật Bản Mệnh Gàu Đồng Nguyên Khối (đúng tuổi)", price: "490.000đ", free: false },
-  { name: "Tặng 01 mặt đá cùng vị Phật Bản Mệnh (đá tự nhiên)", price: "150.000đ", free: true },
-  { name: "Tặng 01 vòng tay Tỳ Hưu bằng đá hộ thân", price: "150.000đ", free: true },
-  { name: "Tặng 01 dây đeo hợp kim cao cấp + hộp nhung trang trọng", price: "90.000đ", free: true },
-  { name: "Miễn phí giao hàng toàn quốc — Kiểm tra trước khi thanh toán", price: "Freeship", free: true },
-  { name: "Bảo hành 1 đổi 1 nếu lỗi chế tác hoặc bong đá", price: "Cam kết", free: true },
-  { name: "Hỗ trợ gửi trì chú bình an hàng tháng trên chùa", price: "Hữu duyên", free: true }
+  {
+    title: "01 Mặt Phật Bản Mệnh Gàu Đồng Nguyên Khối",
+    sub: "Đúng vị Phật theo tuổi, bản lề đóng mở chế tác thủ công",
+    price: "490.000đ",
+    free: false,
+    badge: ""
+  },
+  {
+    title: "Tặng 01 Mặt đá cùng vị Phật Bản Mệnh",
+    sub: "Đá nguyên khối tự nhiên A2, chế tác thủ công sắc nét",
+    price: "199.000đ",
+    free: true,
+    badge: "Miễn phí"
+  },
+  {
+    title: "Tặng 01 Vòng tay Tỳ Hưu màu đen",
+    sub: "Chế tác từ đá núi lửa Obsidian hộ thân, hút tài lộc",
+    price: "105.000đ",
+    free: true,
+    badge: "Miễn phí"
+  },
+  {
+    title: "Tặng 01 Dây đeo hợp kim + Hộp đựng trang sức cứng cáp",
+    sub: "Hộp sang trọng, chắc chắn — dùng đeo ngay hoặc làm quà biếu",
+    price: "89.000đ",
+    free: true,
+    badge: "Miễn phí"
+  },
+  {
+    title: "Tặng 01 Voucher Freeship toàn quốc",
+    sub: "Chỉ áp dụng cho đơn đặt trước Tết Nguyên Đán",
+    price: "30.000đ",
+    free: true,
+    badge: "Miễn phí"
+  },
+  {
+    title: "Tặng 01 Món quà phong thủy ngẫu nhiên tại cửa hàng",
+    sub: "Giá trị đơn hàng càng cao càng được tặng sản phẩm giá trị cao",
+    price: "",
+    free: true,
+    badge: "Quà hữu duyên",
+    isGift: true
+  }
+];
+
+// 4 Câu hỏi thường gặp (gỡ rào cản trước Form)
+const PBM_FAQS = [
+  {
+    q: "Đeo Mặt Phật Bản Mệnh có kiêng kỵ gì không? Đi tắm, đi ngủ có cần tháo?",
+    a: "Bạn nên tháo khi đi tắm, đi bơi hoặc xịt nước hoa trực tiếp lên mặt đồng để giữ độ bền sáng đẹp lâu nhất. Khi đi ngủ có thể tháo đặt nơi sạch sẽ đầu giường hoặc đeo bình thường nếu thấy thoải mái. Quan trọng nhất là giữ tâm thành kính và gọn gàng."
+  },
+  {
+    q: "Đồng nguyên khối đeo lâu có bị đen hay kích ứng da không?",
+    a: "Gàu đồng nguyên khối đúc đặc càng đeo theo hơi ấm cơ thể càng lên màu trầm cổ sang trọng, không bị bong tróc lớp sơn như hàng hợp kim rỗng giá rẻ. Nếu muốn sáng lại chỉ cần lau nhẹ bằng khăn mềm khô."
+  },
+  {
+    q: "Tôi có được mở hộp kiểm tra đúng vị Phật theo tuổi trước khi trả tiền không?",
+    a: "Hoàn toàn được. Bạn không cần chuyển khoản cọc trước; khi bưu tá giao tới, bạn mở nắp bản lề kiểm tra đúng tôn tượng vị Phật theo tuổi, độ đầm tay của đồng nguyên khối và đủ 6 món quà tặng rồi mới thanh toán 389.000đ."
+  },
+  {
+    q: "Mặt đá A2 và vòng tay Tỳ Hưu Obsidian tặng kèm có phải đá tự nhiên không?",
+    a: "Cả mặt đá cùng vị Phật (đá nguyên khối tự nhiên A2) và vòng Tỳ Hưu đen (đá núi lửa Obsidian) đều là đá tự nhiên mát tay, không phải nhựa đúc. Nếu phát hiện lỗi chế tác hoặc bong đá trong quá trình sử dụng, PBM bảo hành 1 đổi 1."
+  }
+];
+
+// 2 Đánh giá xác thực nổi bật đặt ngay trên Form
+const PBM_TOP_FEEDBACKS = [
+  {
+    name: "Anh Hoàng Nam (Tuổi Thìn - 1988 • Bắc Ninh)",
+    badge: "Đã kiểm tra hàng",
+    text: "Mình mở hộp kiểm tra ngay trước mặt shipper: gàu đồng cầm rất đầm tay, mở nắp bản lề ra thấy tượng Phổ Hiền chạm nổi rất rõ. Quà tặng kèm mặt đá A2 với vòng Obsidian đen đều là đá mát lạnh, đáng tiền thật."
+  },
+  {
+    name: "Chị Thanh Mai (Tuổi Sửu - 1985 • Bình Dương)",
+    badge: "Thỉnh trước Tết",
+    text: "Năm nay tuổi Sửu xung Thái Tuế nên mình thỉnh sớm cho cả hai vợ chồng. Shop gọi xác nhận đúng tuổi cẩn thận, hộp đựng cứng cáp lắm, nhận đủ 6 món không thiếu món nào."
+  }
 ];
 
 // =========================================================================
@@ -101,11 +171,11 @@ const PBM_BENEFIT_SECTIONS = [
   }
 ];
 
-// Ảnh thật khách hàng / đóng gói hiển thị ngay trên Form (GIỮ NGUYÊN)
+// Ảnh thật khách hàng / đóng gói hiển thị ngay trên Form (kèm chú thích ngắn)
 const PBM_FEEDBACK_PHOTOS = [
-  "assets/images/fb-1.webp",
-  "assets/images/fb-2.webp",
-  "assets/images/fb-3.webp"
+  { src: "assets/images/fb-1.webp", cap: "Đóng gói đủ 6 món" },
+  { src: "assets/images/fb-2.webp", cap: "Cầm tay thực tế" },
+  { src: "assets/images/fb-3.webp", cap: "Kiểm tra mới trả tiền" }
 ];
 
 // Dữ liệu 12 con giáp năm Đinh Mùi 2027 (Nâng cấp giọng văn bài báo cảnh báo)
