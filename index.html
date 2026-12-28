@@ -21,14 +21,35 @@
       <p style="font-size:14px; color:#c7bdb4; margin-bottom:18px;">
         Chế tác thủ công từ đồng nguyên khối, thiết kế mở nắp bản lề tinh xảo, viền đính đá xanh lục bảo. Đủ 8 vị Phật độ mệnh cho 12 con giáp.
       </p>
-      <a id="heroCta" href="chon-tuoi.html" class="cta-btn">XEM BẢN MỆNH 2027 THEO TUỔI</a>
+      <a id="heroCta" href="#chonTuoiSection" class="cta-btn">XEM BẢN MỆNH 2027 THEO TUỔI</a>
     </section>
 
-    <section class="sec-light">
+    <section class="sec-light" id="chonTuoiSection">
       <div class="kicker">CHỌN ĐÚNG TUỔI CỦA BẠN</div>
       <h2 class="h-sec">8 Vị Phật Bản Mệnh Cho 12 Con Giáp</h2>
-      <p class="muted" style="font-size:13.5px;">Bấm trực tiếp vào con giáp để xem lưu tâm năm Đinh Mùi 2027 và mẫu pháp khí tương ứng:</p>
-      <div id="homeZodiacGrid" class="zodiac-grid"></div>
+
+      <!-- Thanh cảnh báo Thái Tuế 2027 -->
+      <div class="alert-banner">
+        <svg class="alert-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <div>
+          <strong>Cảnh báo năm Đinh Mùi 2027:</strong> 4 tuổi <strong>Tý, Sửu, Mùi, Tuất</strong> phạm Thái Tuế — Bấm vào tuổi của bạn để xem ngay lưu tâm &amp; cách hóa giải.
+        </div>
+      </div>
+
+      <!-- Dòng nhắc chạm có mũi tên nhún -->
+      <div class="tap-prompt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <polyline points="19 12 12 19 5 12"/>
+        </svg>
+        <span>Chạm vào tuổi của bạn bên dưới để xem chi tiết</span>
+      </div>
+
+      <div id="homeZodiacGrid" class="zodiac-grid" style="margin-top:0;"></div>
     </section>
 
     <section class="sec-white text-center">
@@ -57,19 +78,26 @@
     const utmSuffix = utm ? "&" + utm : "";
     if (utm) {
       document.getElementById("topCta").href = "chon-tuoi.html?" + utm;
-      document.getElementById("heroCta").href = "chon-tuoi.html?" + utm;
       document.getElementById("bottomCta").href = "chon-tuoi.html?" + utm;
     }
 
+    const warnSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+
     const grid = document.getElementById("homeZodiacGrid");
     Object.values(ZODIAC_DATA).forEach((z) => {
+      const isDanger = !z.tagMild;
       const a = document.createElement("a");
-      a.className = "zodiac-tile";
+      a.className = "zodiac-tile" + (isDanger ? " danger-tile" : "");
       a.href = "ban-menh.html?tuoi=" + z.slug + utmSuffix;
       a.innerHTML = `
-        <div class="z-title">Tuổi ${z.name}</div>
-        <div class="z-years">${z.buddha.replace(" Bồ Tát", "")}</div>
-        <span class="z-status ${z.tagMild ? "mild" : ""}">${z.tag2027}</span>
+        <div>
+          <div class="z-title">Tuổi ${z.name}</div>
+          <div class="z-years">${z.buddha.replace(" Bồ Tát", "")}</div>
+        </div>
+        <span class="z-status ${isDanger ? "danger-badge" : "mild"}">
+          ${isDanger ? '<span class="pulse-dot"></span>' + warnSvg : ""}${z.tag2027}
+        </span>
+        <div class="z-cta-hint">${isDanger ? "Xem hóa giải →" : "Xem chi tiết →"}</div>
       `;
       grid.appendChild(a);
     });
