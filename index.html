@@ -6,7 +6,7 @@
   <title>PBM — Phật Bản Mệnh | Gàu Đồng Nguyên Khối 12 Con Giáp</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=4" />
+  <link rel="stylesheet" href="assets/style.css?v=5" />
 </head>
 <body>
   <div class="app-shell">
@@ -28,7 +28,7 @@
       <div class="kicker">CHỌN ĐÚNG TUỔI CỦA BẠN</div>
       <h2 class="h-sec">8 Vị Phật Bản Mệnh Cho 12 Con Giáp</h2>
 
-      <!-- Thanh cảnh báo Thái Tuế 2027 -->
+      <!-- Thanh lưu tâm Thái Tuế & vận tài lộc 2027 -->
       <div class="alert-banner">
         <svg class="alert-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
@@ -36,7 +36,7 @@
           <line x1="12" y1="17" x2="12.01" y2="17"/>
         </svg>
         <div>
-          <strong>Cảnh báo năm Đinh Mùi 2027:</strong> 4 tuổi <strong>Tý, Sửu, Mùi, Tuất</strong> phạm Thái Tuế — Bấm vào tuổi của bạn để xem ngay lưu tâm &amp; cách hóa giải.
+          <strong>Lưu tâm năm Đinh Mùi 2027:</strong> 4 tuổi <strong>Tý, Sửu, Mùi, Tuất</strong> gặp năm Thái Tuế cần xem lưu tâm sớm; <strong>8 tuổi còn lại</strong> bấm mở vận tài lộc &amp; xem vị Phật độ mệnh riêng.
         </div>
       </div>
 
@@ -46,7 +46,12 @@
           <line x1="12" y1="5" x2="12" y2="19"/>
           <polyline points="19 12 12 19 5 12"/>
         </svg>
-        <span>Chạm vào tuổi của bạn bên dưới để xem chi tiết</span>
+        <span>Chạm vào tuổi của bạn bên dưới để mở luận giải 2027</span>
+      </div>
+
+      <div class="legend-strip">
+        <span class="legend-item"><span class="legend-dot red"></span>4 tuổi Thái Tuế</span>
+        <span class="legend-item"><span class="legend-dot gold"></span>8 tuổi mở vận &amp; giữ tài</span>
       </div>
 
       <div id="homeZodiacGrid" class="zodiac-grid" style="margin-top:0;"></div>
@@ -65,12 +70,17 @@
     </section>
 
     <footer class="footer" style="padding-bottom:32px;">
-      <div class="serif" style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:4px;">PBM — PHẬT BẢN MỆNH</div>
-      <div>Đồng nguyên khối • Bảo hành 1 đổi 1 • Freeship toàn quốc</div>
+      <div class="serif" style="font-size:14px; font-weight:700; color:var(--ink); margin-bottom:4px;">PBM — PHẬT BẢN MỆNH</div>
+      <div class="footer-hotline">
+        <a href="tel:0787959222">Hotline: 0787.959.222</a>
+        <span style="color:#c4bbb0;">|</span>
+        <a href="https://zalo.me/0787959222" target="_blank" rel="noopener" class="zalo-link">Zalo: 0787.959.222</a>
+      </div>
+      <div>Đồng nguyên khối • Bảo hành 1 đổi 1 • Freeship trước Tết</div>
     </footer>
   </div>
 
-  <script src="assets/data.js?v=4"></script>
+  <script src="assets/data.js?v=5"></script>
   <script src="assets/pixel.js"></script>
   <script>
     PBM_Pixel.init(PBM_CONFIG.PIXEL_ID);
@@ -82,22 +92,23 @@
     }
 
     const warnSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+    const sparkSvg = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>';
 
     const grid = document.getElementById("homeZodiacGrid");
     Object.values(ZODIAC_DATA).forEach((z) => {
       const isDanger = !z.tagMild;
       const a = document.createElement("a");
-      a.className = "zodiac-tile" + (isDanger ? " danger-tile" : "");
+      a.className = "zodiac-tile " + (isDanger ? "danger-tile" : "gold-tile");
       a.href = "ban-menh.html?tuoi=" + z.slug + utmSuffix;
       a.innerHTML = `
         <div>
           <div class="z-title">Tuổi ${z.name}</div>
           <div class="z-years">${z.buddha.replace(" Bồ Tát", "")}</div>
         </div>
-        <span class="z-status ${isDanger ? "danger-badge" : "mild"}">
-          ${isDanger ? '<span class="pulse-dot"></span>' + warnSvg : ""}${z.tag2027}
+        <span class="z-status ${isDanger ? "danger-badge" : "gold-badge"}">
+          ${isDanger ? '<span class="pulse-dot"></span>' + warnSvg : sparkSvg}${z.tag2027}
         </span>
-        <div class="z-cta-hint">${isDanger ? "Xem hóa giải →" : "Xem chi tiết →"}</div>
+        <div class="z-cta-hint">${isDanger ? "Xem lưu tâm →" : "Mở vận 2027 →"}</div>
       `;
       grid.appendChild(a);
     });
