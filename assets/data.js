@@ -1,5 +1,5 @@
 // =========================================================================
-// CẤU HÌNH CHUNG PBM - PHẬT BẢN MỆNH (V2.6)
+// CẤU HÌNH CHUNG PBM - PHẬT BẢN MỆNH (V2.7)
 // =========================================================================
 const PBM_CONFIG = {
   BRAND_NAME: "PBM — Phật Bản Mệnh",
@@ -58,7 +58,7 @@ const PBM_VALUE_ITEMS = [
   },
   {
     title: "Tặng 01 Món quà phong thủy ngẫu nhiên tại cửa hàng",
-    sub: "Quà tặng ngẫu nhiên theo giá trị đơn (thỉnh từ 2 bộ trở lên được tặng thêm pháp khí cao cấp bên dưới)",
+    sub: "Quà tặng ngẫu nhiên theo giá trị đơn (thỉnh từ 2 bộ trở lên được TẶNG NGẪU NHIÊN thêm 01 pháp khí cao cấp bên dưới)",
     price: "",
     free: true,
     badge: "Quà hữu duyên",
