@@ -13,7 +13,7 @@ const PBM_CONFIG = {
   WORK_HOURS: "08:00 – 21:30 hằng ngày",
 
   // 1. Dán Facebook Pixel ID thật của bạn vào đây trước khi chạy Ads:
-  PIXEL_ID: "YOUR_FACEBOOK_PIXEL_ID",
+  PIXEL_ID: "927984628956846",
 
   // 2. Link Google Apps Script của bạn (đã điền sẵn):
   WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbyaz385SmCgF65dR9W18hGvklpvBXD8tvsvLsupWQKHlpmBl-qPGVh3p1Wsk8NYvAZX/exec"
