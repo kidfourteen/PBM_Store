@@ -1,5 +1,5 @@
 // =========================================================================
-// CẤU HÌNH CHUNG PBM - PHẬT BẢN MỆNH (V2.4)
+// CẤU HÌNH CHUNG PBM - PHẬT BẢN MỆNH (V2.6)
 // =========================================================================
 const PBM_CONFIG = {
   BRAND_NAME: "PBM — Phật Bản Mệnh",
@@ -58,12 +58,31 @@ const PBM_VALUE_ITEMS = [
   },
   {
     title: "Tặng 01 Món quà phong thủy ngẫu nhiên tại cửa hàng",
-    sub: "Giá trị đơn hàng càng cao càng được tặng sản phẩm giá trị cao",
+    sub: "Quà tặng ngẫu nhiên theo giá trị đơn (thỉnh từ 2 bộ trở lên được tặng thêm pháp khí cao cấp bên dưới)",
     price: "",
     free: true,
     badge: "Quà hữu duyên",
     isGift: true
   }
+];
+
+
+// 4 Thông số chế tác chuẩn trang sức (hiển thị tại Chặng 3)
+const PBM_CRAFT_SPECS = [
+  { label: "Chất liệu", val: "Đồng nguyên khối ánh cổ" },
+  { label: "Cơ chế", val: "Gàu mở nắp bản lề khít" },
+  { label: "Đá viền", val: "Đá xanh lục bảo thủ công" },
+  { label: "Đi kèm", val: "Dây đeo hợp kim + Hộp cứng" }
+];
+
+// 6 Mẫu pháp khí quà tặng cao cấp (CHỈ áp dụng khi đặt từ 2 sản phẩm trở lên)
+const PBM_GIFT_GALLERY = [
+  { src: "assets/images/qua-1.webp", name: "Gàu Pháp Luân Thần Tài" },
+  { src: "assets/images/qua-2.webp", name: "Chày Kim Cang hộ thân" },
+  { src: "assets/images/qua-3.webp", name: "Tượng Phật cầm tay" },
+  { src: "assets/images/qua-4.webp", name: "Hoàng Thần Tài tọa sen" },
+  { src: "assets/images/qua-5.webp", name: "Tượng Bản Mệnh mạ vàng" },
+  { src: "assets/images/qua-6.webp", name: "Cửu Cung Bát Quái xoay" }
 ];
 
 // 4 Câu hỏi thường gặp (gỡ rào cản trước Form)
