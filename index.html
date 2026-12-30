@@ -7,13 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css?v=8" />
+  <!-- Microsoft Clarity -->
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "100h0nglvem");
-</script>
+  </script>
 </head>
 <body>
   <div class="app-shell page-selector">
@@ -54,7 +55,105 @@
         </div>
       </div>
 
-      <div id="homeZodiacGrid" class="zodiac-grid"></div>
+      <!-- 12 con giáp gắn cứng trực tiếp bằng HTML tĩnh: hiển thị tức thì 0ms, không phụ thuộc JS/4G -->
+      <div id="homeZodiacGrid" class="zodiac-grid">
+        <a class="zodiac-tile danger-tile" href="ban-menh.html?tuoi=ty" data-zodiac="Tý" data-slug="ty">
+          <div>
+            <div class="z-title">Tuổi Tý</div>
+            <div class="z-years">Thiên Thủ Thiên Nhãn</div>
+          </div>
+          <span class="z-status danger-badge"><span class="pulse-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Hại Thái Tuế</span>
+          <div class="z-cta-hint">Xem lưu tâm →</div>
+        </a>
+        <a class="zodiac-tile danger-tile" href="ban-menh.html?tuoi=suu" data-zodiac="Sửu" data-slug="suu">
+          <div>
+            <div class="z-title">Tuổi Sửu</div>
+            <div class="z-years">Hư Không Tạng</div>
+          </div>
+          <span class="z-status danger-badge"><span class="pulse-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Xung Thái Tuế</span>
+          <div class="z-cta-hint">Xem lưu tâm →</div>
+        </a>
+        <a class="zodiac-tile gold-tile" href="ban-menh.html?tuoi=dan" data-zodiac="Dần" data-slug="dan">
+          <div>
+            <div class="z-title">Tuổi Dần</div>
+            <div class="z-years">Hư Không Tạng</div>
+          </div>
+          <span class="z-status gold-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>Mở vận giữ tài</span>
+          <div class="z-cta-hint">Mở vận 2027 →</div>
+        </a>
+        <a class="zodiac-tile gold-tile" href="ban-menh.html?tuoi=mao" data-zodiac="Mão" data-slug="mao">
+          <div>
+            <div class="z-title">Tuổi Mão</div>
+            <div class="z-years">Văn Thù</div>
+          </div>
+          <span class="z-status gold-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>Đón quý nhân</span>
+          <div class="z-cta-hint">Mở vận 2027 →</div>
+        </a>
+        <a class="zodiac-tile gold-tile" href="ban-menh.html?tuoi=thin" data-zodiac="Thìn" data-slug="thin">
+          <div>
+            <div class="z-title">Tuổi Thìn</div>
+            <div class="z-years">Phổ Hiền</div>
+          </div>
+          <span class="z-status gold-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>Giữ lộc vững vị thế</span>
+          <div class="z-cta-hint">Mở vận 2027 →</div>
+        </a>
+        <a class="zodiac-tile gold-tile" href="ban-menh.html?tuoi=ty_ran" data-zodiac="Tỵ" data-slug="ty_ran">
+          <div>
+            <div class="z-title">Tuổi Tỵ</div>
+            <div class="z-years">Phổ Hiền</div>
+          </div>
+          <span class="z-status gold-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>Vững tâm dưỡng lực</span>
+          <div class="z-cta-hint">Mở vận 2027 →</div>
+        </a>
+        <a class="zodiac-tile gold-tile" href="ban-menh.html?tuoi=ngo" data-zodiac="Ngọ" data-slug="ngo">
+          <div>
+            <div class="z-title">Tuổi Ngọ</div>
+            <div class="z-years">Đại Thế Chí</div>
+          </div>
+          <span class="z-status gold-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>Đón vận bứt phá</span>
+          <div class="z-cta-hint">Mở vận 2027 →</div>
+        </a>
+        <a class="zodiac-tile danger-tile" href="ban-menh.html?tuoi=mui" data-zodiac="Mùi" data-slug="mui">
+          <div>
+            <div class="z-title">Tuổi Mùi</div>
+            <div class="z-years">Đại Nhật Như Lai</div>
+          </div>
+          <span class="z-status danger-badge"><span class="pulse-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Trực Thái Tuế</span>
+          <div class="z-cta-hint">Xem lưu tâm →</div>
+        </a>
+        <a class="zodiac-tile gold-tile" href="ban-menh.html?tuoi=than" data-zodiac="Thân" data-slug="than">
+          <div>
+            <div class="z-title">Tuổi Thân</div>
+            <div class="z-years">Đại Nhật Như Lai</div>
+          </div>
+          <span class="z-status gold-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>Chọn đúng quý nhân</span>
+          <div class="z-cta-hint">Mở vận 2027 →</div>
+        </a>
+        <a class="zodiac-tile gold-tile" href="ban-menh.html?tuoi=dau" data-zodiac="Dậu" data-slug="dau">
+          <div>
+            <div class="z-title">Tuổi Dậu</div>
+            <div class="z-years">Bất Động Minh Vương</div>
+          </div>
+          <span class="z-status gold-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>Vững bản lĩnh tài lộc</span>
+          <div class="z-cta-hint">Mở vận 2027 →</div>
+        </a>
+        <a class="zodiac-tile danger-tile" href="ban-menh.html?tuoi=tuat" data-zodiac="Tuất" data-slug="tuat">
+          <div>
+            <div class="z-title">Tuổi Tuất</div>
+            <div class="z-years">Phật A Di Đà</div>
+          </div>
+          <span class="z-status danger-badge"><span class="pulse-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Hình Thái Tuế</span>
+          <div class="z-cta-hint">Xem lưu tâm →</div>
+        </a>
+        <a class="zodiac-tile gold-tile" href="ban-menh.html?tuoi=hoi" data-zodiac="Hợi" data-slug="hoi">
+          <div>
+            <div class="z-title">Tuổi Hợi</div>
+            <div class="z-years">Phật A Di Đà</div>
+          </div>
+          <span class="z-status gold-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>Đón lộc giữ an</span>
+          <div class="z-cta-hint">Mở vận 2027 →</div>
+        </a>
+      </div>
     </section>
 
     <footer class="footer-compact">
@@ -68,44 +167,59 @@
     </footer>
   </div>
 
-  <script src="assets/data.js?v=8"></script>
-  <script src="assets/pixel.js"></script>
+  <script defer src="assets/data.js?v=8"></script>
+  <script defer src="assets/pixel.js"></script>
   <script>
-    const utm = typeof getUtmQueryString === "function" ? getUtmQueryString() : "";
-    const utmSuffix = utm ? "&" + utm : "";
-
-    const warnSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
-    const sparkSvg = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>';
-
-    // Vẽ 12 ô tuổi TRƯỚC — tránh bị chặn bởi AdBlock/Safari
-    const grid = document.getElementById("homeZodiacGrid");
-    if (typeof ZODIAC_DATA !== "undefined" && grid) {
-      Object.values(ZODIAC_DATA).forEach((z) => {
-        const isDanger = !z.tagMild;
-        const a = document.createElement("a");
-        a.className = "zodiac-tile " + (isDanger ? "danger-tile" : "gold-tile");
-        a.href = "ban-menh.html?tuoi=" + z.slug + utmSuffix;
-        a.innerHTML = `
-          <div>
-            <div class="z-title">Tuổi ${z.name}</div>
-            <div class="z-years">${z.buddha.replace(" Bồ Tát", "")}</div>
-          </div>
-          <span class="z-status ${isDanger ? "danger-badge" : "gold-badge"}">
-            ${isDanger ? '<span class="pulse-dot"></span>' + warnSvg : sparkSvg}${z.tag2027}
-          </span>
-          <div class="z-cta-hint">${isDanger ? "Xem lưu tâm →" : "Mở vận 2027 →"}</div>
-        `;
-        grid.appendChild(a);
-      });
-    } else if (grid) {
-      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#991b1b;font-size:13px;padding:12px;">Không tải được dữ liệu 12 con giáp (kiểm tra lại file assets/data.js).</div>';
-    }
-
-    try {
-      if (window.PBM_Pixel && typeof PBM_CONFIG !== "undefined") {
-        PBM_Pixel.init(PBM_CONFIG.PIXEL_ID);
+    (function () {
+      // Đọc UTM tương thích cả WebView Android/iOS cũ (ES5)
+      function getUtm() {
+        try {
+          var q = window.location.search ? window.location.search.substring(1) : "";
+          if (!q) return "";
+          var keep = { utm_source: 1, utm_medium: 1, utm_campaign: 1, utm_content: 1, utm_term: 1, fbclid: 1 };
+          var parts = q.split("&");
+          var out = [];
+          for (var i = 0; i < parts.length; i++) {
+            var kv = parts[i].split("=");
+            if (kv[0] && keep[kv[0]] && kv[1]) out.push(parts[i]);
+          }
+          return out.join("&");
+        } catch (e) { return ""; }
       }
-    } catch (e) {}
+
+      var utm = getUtm();
+      var tiles = document.querySelectorAll(".zodiac-tile");
+      for (var i = 0; i < tiles.length; i++) {
+        (function (tile) {
+          if (utm) {
+            var baseHref = tile.getAttribute("href");
+            if (baseHref && baseHref.indexOf("?") !== -1) {
+              tile.setAttribute("href", baseHref + "&" + utm);
+            }
+          }
+          tile.addEventListener("click", function () {
+            try {
+              var zName = tile.getAttribute("data-zodiac") || "";
+              var zSlug = tile.getAttribute("data-slug") || "";
+              if (window.fbq) fbq("trackCustom", "SelectZodiac", { zodiac: zName, slug: zSlug, source_page: "home" });
+              if (window.clarity) {
+                clarity("set", "selected_zodiac", zName);
+                clarity("event", "select_zodiac");
+              }
+            } catch (e) {}
+          });
+        })(tiles[i]);
+      }
+
+      // Khởi tạo Pixel sau khi các file defer tải xong (không bao giờ chặn hiển thị 12 tuổi)
+      window.addEventListener("DOMContentLoaded", function () {
+        try {
+          if (window.PBM_Pixel && typeof PBM_CONFIG !== "undefined") {
+            PBM_Pixel.init(PBM_CONFIG.PIXEL_ID);
+          }
+        } catch (e) {}
+      });
+    })();
   </script>
 </body>
 </html>
