@@ -1,11 +1,13 @@
 // =========================================================================
-// CẤU HÌNH CHUNG PBM - PHẬT BẢN MỆNH (V2.7)
+// CẤU HÌNH CHUNG PBM - PHẬT BẢN MỆNH (V2.9 — GIÁ 329K & CRO RÚT GỌN)
 // =========================================================================
 const PBM_CONFIG = {
   BRAND_NAME: "PBM — Phật Bản Mệnh",
   BRAND_SHORT: "PBM",
-  PRICE: 389000,
-  PRICE_TEXT: "389.000đ",
+  PRICE: 329000,
+  PRICE_TEXT: "329.000đ",
+  PRICE_TWO: 658000,
+  PRICE_TWO_TEXT: "658.000đ",
   OLD_PRICE_TEXT: "913.000đ",
   HOTLINE: "0787.959.222",
   HOTLINE_RAW: "0787959222",
@@ -13,13 +15,13 @@ const PBM_CONFIG = {
   WORK_HOURS: "08:00 – 21:30 hằng ngày",
 
   // 1. Dán Facebook Pixel ID thật của bạn vào đây trước khi chạy Ads:
-  PIXEL_ID: "927984628956846",
+  PIXEL_ID: "YOUR_FACEBOOK_PIXEL_ID",
 
   // 2. Link Google Apps Script của bạn (đã điền sẵn):
   WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbyaz385SmCgF65dR9W18hGvklpvBXD8tvsvLsupWQKHlpmBl-qPGVh3p1Wsk8NYvAZX/exec"
 };
 
-// Bảng quy đổi giá trị: Mua 1 Tặng 5 — Nhận đủ 6 món chỉ 389.000đ
+// Bảng quy đổi giá trị: Mua 1 Tặng 5 — Nhận đủ 6 món chỉ 329.000đ
 const PBM_VALUE_ITEMS = [
   {
     title: "01 Mặt Phật Bản Mệnh Gàu Đồng Nguyên Khối",
@@ -30,35 +32,35 @@ const PBM_VALUE_ITEMS = [
   },
   {
     title: "Tặng 01 Mặt đá cùng vị Phật Bản Mệnh",
-    sub: "Đá nguyên khối tự nhiên A2, chế tác thủ công sắc nét",
+    sub: "Đá nguyên khối tự nhiên A2, chế tác sắc nét",
     price: "199.000đ",
     free: true,
     badge: "Miễn phí"
   },
   {
-    title: "Tặng 01 Vòng tay Tỳ Hưu màu đen",
-    sub: "Chế tác từ đá núi lửa Obsidian hộ thân, hút tài lộc",
+    title: "Tặng 01 Vòng tay Tỳ Hưu đen Obsidian",
+    sub: "Đá núi lửa tự nhiên hộ thân, hút tài lộc",
     price: "105.000đ",
     free: true,
     badge: "Miễn phí"
   },
   {
-    title: "Tặng 01 Dây đeo hợp kim + Hộp đựng trang sức cứng cáp",
-    sub: "Hộp sang trọng, chắc chắn — dùng đeo ngay hoặc làm quà biếu",
+    title: "Tặng 01 Dây đeo hợp kim + Hộp cứng cao cấp",
+    sub: "Sang trọng, chắc chắn — đeo ngay hoặc làm quà biếu",
     price: "89.000đ",
     free: true,
     badge: "Miễn phí"
   },
   {
     title: "Tặng 01 Voucher Freeship toàn quốc",
-    sub: "Chỉ áp dụng cho đơn đặt trước Tết Nguyên Đán",
+    sub: "Áp dụng riêng cho đơn đặt trước Tết Nguyên Đán",
     price: "30.000đ",
     free: true,
     badge: "Miễn phí"
   },
   {
-    title: "Tặng 01 Món quà phong thủy ngẫu nhiên tại cửa hàng",
-    sub: "Quà tặng ngẫu nhiên theo giá trị đơn (thỉnh từ 2 bộ trở lên được TẶNG NGẪU NHIÊN thêm 01 pháp khí cao cấp bên dưới)",
+    title: "Tặng 01 Quà phong thủy ngẫu nhiên tại cửa hàng",
+    sub: "Đặt từ 2 bộ trở lên được TẶNG NGẪU NHIÊN thêm 01 pháp khí cao cấp",
     price: "",
     free: true,
     badge: "Quà hữu duyên",
@@ -66,13 +68,20 @@ const PBM_VALUE_ITEMS = [
   }
 ];
 
-
 // 4 Thông số chế tác chuẩn trang sức (hiển thị tại Chặng 3)
 const PBM_CRAFT_SPECS = [
   { label: "Chất liệu", val: "Đồng nguyên khối ánh cổ" },
   { label: "Cơ chế", val: "Gàu mở nắp bản lề khít" },
   { label: "Đá viền", val: "Đá xanh lục bảo thủ công" },
-  { label: "Đi kèm", val: "Dây đeo hợp kim + Hộp cứng" }
+  { label: "Đi kèm", val: "Dây đeo + Hộp cứng sang" }
+];
+
+// 4 Ảnh cận cảnh chế tác hiển thị dạng lưới 2x2 gọn gàng (Chặng 4)
+const PBM_CRAFT_GRID = [
+  { src: "assets/images/open1.webp", cap: "Gàu đồng mở nắp bản lề đầm tay" },
+  { src: "assets/images/open2.webp", cap: "Tượng mạ vàng & viền đá xanh" },
+  { src: "assets/images/matsau1.webp", cap: "Mặt sau chạm nổi hoa sen" },
+  { src: "assets/images/matsau2.webp", cap: "Cạnh bên chạm lọng mây cuộn" }
 ];
 
 // 6 Mẫu pháp khí quà tặng cao cấp (CHỈ áp dụng khi đặt từ 2 sản phẩm trở lên)
@@ -85,19 +94,44 @@ const PBM_GIFT_GALLERY = [
   { src: "assets/images/qua-6.webp", name: "Cửu Cung Bát Quái xoay" }
 ];
 
-// 4 Câu hỏi thường gặp (gỡ rào cản trước Form)
+// 3 Thẻ Giá Trị Cốt Lõi (Rút gọn súc tích ~120 chữ, đặt dưới Form cho người kỹ tính đọc thêm)
+const PBM_BENEFIT_CARDS = [
+  {
+    num: "01",
+    tag: "Bình an & Vững tâm",
+    title: "Điểm tựa tinh thần trước năm nhiều biến động",
+    img: "assets/images/nen2.webp",
+    desc: "Đeo đúng vị Phật bản mệnh bên mình giúp giữ tâm tĩnh tại, giảm lo âu nóng vội và hạn chế va chạm hiểu lầm nơi làm việc hay khi đi xa."
+  },
+  {
+    num: "02",
+    tag: "Sáng suốt giữ tài lộc",
+    title: "Tỉnh táo quyết định, giữ chặt thành quả cả năm",
+    img: "assets/images/nen4.webp",
+    desc: "Tài lộc bền vững bắt nguồn từ cái đầu tỉnh táo — tránh chi tiêu cảm tính, vững phong thái khi đàm phán và tích lũy lâu dài."
+  },
+  {
+    num: "03",
+    tag: "Đồng nguyên khối đúc đặc",
+    title: "Cầm đầm tay, bền đẹp càng đeo càng lên sắc cổ",
+    img: "assets/images/nen5.webp",
+    desc: "Khung gàu đúc đồng đặc xử lý ánh cổ chống xỉn, bản lề đóng mở khít bảo vệ tôn tượng bên trong — khác hẳn hàng hợp kim rỗng nhẹ."
+  }
+];
+
+// 4 Câu hỏi thường gặp (đặt dưới Form, cập nhật giá 329.000đ)
 const PBM_FAQS = [
   {
-    q: "Đeo Mặt Phật Bản Mệnh có kiêng kỵ gì không? Đi tắm, đi ngủ có cần tháo?",
-    a: "Bạn nên tháo khi đi tắm, đi bơi hoặc xịt nước hoa trực tiếp lên mặt đồng để giữ độ bền sáng đẹp lâu nhất. Khi đi ngủ có thể đặt nơi sạch sẽ đầu giường hoặc đeo bình thường nếu thấy thoải mái."
+    q: "Tôi có được mở hộp kiểm tra đúng vị Phật theo tuổi trước khi trả tiền không?",
+    a: "Hoàn toàn được. Bạn không cần đặt cọc trước; khi bưu tá giao tới, bạn mở nắp bản lề kiểm tra đúng tôn tượng vị Phật theo tuổi, độ đầm tay của gàu đồng và đủ 6 món quà tặng rồi mới thanh toán 329.000đ."
   },
   {
     q: "Đồng nguyên khối đeo lâu có bị đen hay kích ứng da không?",
     a: "Gàu đồng nguyên khối đúc đặc được xử lý bề mặt ánh cổ sang trọng, càng đeo lâu càng lên nước trầm đẹp, không bong tróc lớp sơn như hàng rỗng nhẹ giá rẻ. Khi cần sáng lại chỉ cần lau nhẹ bằng khăn mềm khô."
   },
   {
-    q: "Tôi có được mở hộp kiểm tra đúng vị Phật theo tuổi trước khi trả tiền không?",
-    a: "Hoàn toàn được. Bạn không cần đặt cọc trước; khi bưu tá giao tới, bạn mở nắp bản lề kiểm tra đúng tôn tượng vị Phật theo tuổi, độ đầm tay của gàu đồng và đủ 6 món quà tặng rồi mới thanh toán 389.000đ."
+    q: "Đeo Mặt Phật Bản Mệnh có kiêng kỵ gì không? Đi tắm có cần tháo?",
+    a: "Bạn nên tháo khi đi tắm, đi bơi hoặc xịt nước hoa trực tiếp lên mặt đồng để giữ độ bền sáng đẹp lâu nhất. Khi đi ngủ có thể đặt nơi sạch sẽ đầu giường hoặc đeo bình thường nếu thấy thoải mái."
   },
   {
     q: "Mặt đá A2 và vòng tay Tỳ Hưu Obsidian tặng kèm có phải đá tự nhiên không?",
@@ -105,236 +139,126 @@ const PBM_FAQS = [
   }
 ];
 
-// 2 Đánh giá xác thực nổi bật đặt ngay trên Form (giọng tự nhiên, đời thường)
+// Ảnh thật khách hàng / đóng gói đặt sát ngay trên Form
+const PBM_FEEDBACK_PHOTOS = [
+  { src: "assets/images/fb-1.webp", cap: "Đóng gói đủ 6 món" },
+  { src: "assets/images/fb-2.webp", cap: "Cầm tay đầm chắc" },
+  { src: "assets/images/fb-3.webp", cap: "Kiểm tra mới trả tiền" }
+];
+
+// 2 Đánh giá xác thực nổi bật đặt ngay trên Form
 const PBM_TOP_FEEDBACKS = [
   {
     name: "Anh Nam (Tuổi Thìn 1988 • Bắc Ninh)",
     badge: "Đã kiểm tra hàng",
-    text: "Vừa nhận hàng lúc sáng, mở ra kiểm tra trước mặt chú giao hàng mới trả tiền. Mặt gàu cầm nặng và chắc tay, mở bản lề thấy tượng Phổ Hiền nét lắm. Vòng đen với mặt đá tặng kèm sờ mát tay."
+    text: "Mở ra kiểm tra trước mặt chú giao hàng mới trả tiền. Mặt gàu cầm nặng và chắc tay, mở bản lề thấy tượng Phổ Hiền nét lắm. Vòng đen với mặt đá tặng kèm sờ mát tay."
   },
   {
     name: "Chị Mai (Tuổi Sửu 1985 • Bình Dương)",
     badge: "Thỉnh trước Tết",
-    text: "Năm tới tuổi Sửu xung Thái Tuế nên mình đặt sớm 2 bộ cho hai vợ chồng luôn. Bạn tư vấn gọi hỏi kỹ tuổi từng người, nhận đủ 6 món, hộp đựng cứng cáp nhìn lịch sự."
+    text: "Năm tới tuổi Sửu xung Thái Tuế nên mình đặt sớm 2 bộ cho hai vợ chồng luôn. Nhân viên gọi hỏi kỹ tuổi từng người, nhận đủ 6 món, hộp đựng cứng cáp nhìn rất lịch sự."
   }
 ];
 
-// =========================================================================
-// CẬN CẢNH CHẾ TÁC (01 & 02 - NỀN ĐEN STUDIO)
-// =========================================================================
-const PBM_DETAIL_SECTIONS = [
-  {
-    title: "01. Mặt Trước Mở Nắp Bản Lề & Tôn Tượng Chạm Nổi",
-    desc: "Khung gàu đúc đồng nguyên khối có bản lề đóng mở chắc chắn. Bên trong tôn tượng Phật mạ vàng sắc nét, viền đính đá xanh lục bảo, cầm đầm tay và vừa vặn khi đeo hằng ngày.",
-    images: [
-      "assets/images/open1.webp",
-      "assets/images/open2.webp"
-    ]
-  },
-  {
-    title: "02. Mặt Sau Chạm Hoa Sen & Viền Mây Cuộn",
-    desc: "Mặt lưng xử lý sắc trầm cổ điển, chạm nổi hoa sen mạ vàng tinh xảo, cạnh bên chạm lọng hoa văn mây cuộn tỉ mỉ.",
-    images: [
-      "assets/images/matsau1.webp",
-      "assets/images/matsau2.webp"
-    ]
-  }
-];
-
-// =========================================================================
-// CHẶNG 4B: 3 GIÁ TRỊ CỐT LÕI (RÚT GỌN DỄ ĐỌC TRÊN NỀN SÁNG, AN TOÀN FB ADS)
-// =========================================================================
-const PBM_BENEFIT_SECTIONS = [
-  {
-    tag: "Giá trị 01 • Bình an & Điểm tựa tinh thần",
-    title: "Vững Tâm Đi Qua Năm Hạn, Giữ An Định Trước Sóng Gió",
-    img: "assets/images/nen2.webp",
-    alt: "Đeo Mặt Phật Bản Mệnh sát lồng ngực",
-    paragraphs: [
-      "Theo truyền thống phương Đông, mỗi con giáp đều ứng với một vị Phật độ mệnh riêng. Những năm gặp cục diện Thái Tuế hoặc nhiều biến động, điều dễ khiến gia chủ hụt bước nhất chính là <strong>tâm trạng lo âu, nóng vội và dễ vướng hiểu lầm</strong>.",
-      "Đeo đúng vị Phật Bản Mệnh bên mình là cách tạo dựng <strong>điểm tựa tinh thần vững vàng mỗi ngày</strong> — nhắc bản thân chậm lại một nhịp trước áp lực công việc hay chuyện thị phi, giữ đầu óc tỉnh táo để đưa ra lựa chọn sáng suốt."
-    ],
-    points: [
-      "<strong>Giữ tâm tĩnh tại:</strong> Tạo cảm giác nhẹ nhàng, an định tinh thần trong những giai đoạn nhiều áp lực.",
-      "<strong>Hạn chế va chạm không đáng:</strong> Nhắc nhở sự điềm đạm khi giao tiếp, giảm nguy cơ hiểu lầm nơi làm việc.",
-      "<strong>An tâm khi đi xa:</strong> Người hay công tác, lái xe đường dài hoặc về khuya luôn có điểm tựa bình an bên ngực."
-    ]
-  },
-  {
-    tag: "Giá trị 02 • Tài lộc & Công việc hanh thông",
-    title: "Nuôi Dưỡng Trí Tuệ Sáng Suốt, Giữ Chặt Thành Quả & Tiền Tài",
-    img: "assets/images/nen4.webp",
-    alt: "Mặt Phật Bản Mệnh chạm mạ vàng trang trọng",
-    paragraphs: [
-      "Trong quan niệm phong thủy, <strong>tài lộc bền vững bắt nguồn từ cái đầu tỉnh táo</strong> để nhìn đúng thời cơ và sự kiên định để giữ thành quả. Rất nhiều người làm ra tiền đều nhưng vẫn hao hụt vì một phút cả tin hoặc quyết định cảm tính.",
-      "Mỗi vị Phật mang một hạnh nguyện riêng — như Hư Không Tạng tượng trưng cho kho tàng phúc đức, Phổ Hiền đại diện cho sự bền bỉ, Văn Thù khơi mở trí tuệ... Mang theo bên mình giúp gia chủ giữ phong thái điềm tĩnh, <strong>thuận lợi trong đàm phán và tích lũy lâu dài</strong>."
-    ],
-    points: [
-      "<strong>Sáng suốt chuyện tiền bạc:</strong> Giảm thói quen chi tiêu cảm tính hoặc ký kết vội vàng thiếu kiểm chứng.",
-      "<strong>Vững phong thái trước đối tác:</strong> Giữ sự chín chắn, uy tín giúp công việc và hợp tác thêm hanh thông.",
-      "<strong>Hướng tới phúc lộc dài lâu:</strong> Đeo bản thân hoặc biếu người thân dịp trước Tết đều mang ý nghĩa cầu chúc trọn vẹn."
-    ]
-  },
-  {
-    tag: "Giá trị 03 • Chất liệu đúc đồng truyền thống",
-    title: "Vì Sao Nên Chọn Gàu Đồng Nguyên Khối Thay Vì Hàng Hợp Kim Nhẹ?",
-    img: "assets/images/nen5.webp",
-    alt: "Chi tiết gàu đồng nguyên khối đúc đặc",
-    paragraphs: [
-      "Trong văn hóa tâm linh Việt Nam, chuông chùa, đỉnh thờ đến pháp khí trang nghiêm đều ưu tiên <strong>đúc bằng đồng nguyên khối</strong>. Theo ngũ hành, đồng thuộc hành Kim — chắc chắn, bền bỉ và mang cảm giác trang trọng khi đeo sát cơ thể.",
-      "Khung gàu PBM được <strong>đúc đặc nguyên khối, xử lý lớp bề mặt ánh cổ chống xỉn</strong> kết hợp lòng tượng mạ vàng sắc nét. Cầm lên thấy rõ độ đầm tay, bản lề đóng mở khít sát — khác hẳn các mẫu rỗng ruột, sơn bóng rẻ tiền dùng vài tuần đã bong tróc."
-    ],
-    points: [
-      "<strong>Đầm chắc ngay lần cầm đầu:</strong> Trọng lượng thật tay, bản lề bảo vệ kín đáo tôn tượng Phật chạm nổi bên trong.",
-      "<strong>Độ bền vượt thời gian:</strong> Không dễ nứt vỡ như mặt đá mỏng, càng đeo lâu càng lên sắc trầm cổ sang trọng.",
-      "<strong>Dễ phối đồ &amp; vệ sinh:</strong> Đeo hợp với cả áo sơ mi, áo phông lẫn áo dài; lau nhẹ khăn khô là sạch sáng."
-    ]
-  }
-];
-
-// Ảnh thật khách hàng / đóng gói hiển thị ngay trên Form (kèm chú thích ngắn)
-const PBM_FEEDBACK_PHOTOS = [
-  { src: "assets/images/fb-1.webp", cap: "Đóng gói đủ 6 món" },
-  { src: "assets/images/fb-2.webp", cap: "Cầm tay thực tế" },
-  { src: "assets/images/fb-3.webp", cap: "Kiểm tra mới trả tiền" }
-];
-
-// Dữ liệu 12 con giáp năm Đinh Mùi 2027
-// - 4 tuổi Thái Tuế (tagMild: false): Highlight Đỏ Son cảnh báo
-// - 8 tuổi còn lại (tagMild: true): Highlight Vàng Kim Tài Lộc kích thích tò mò & ham muốn
+// Dữ liệu 12 con giáp năm Đinh Mùi 2027 (V2.9: tinh gọn súc tích + tăng độ sắc nét cho cả 8 tuổi mở vận)
 const ZODIAC_DATA = {
   "ty": {
     slug: "ty", name: "Tý", years: "1972, 1984, 1996, 2008",
     buddha: "Thiên Thủ Thiên Nhãn Bồ Tát",
     tag2027: "Hại Thái Tuế", tagMild: false,
     img: "assets/images/tuoi-ty.webp",
-    headline: "Lưu tâm tuổi Tý năm Đinh Mùi 2027: Cục diện Hại Thái Tuế, đề phòng “làm nhiều hưởng ít, vướng hiểu lầm”",
-    sapo: "Bước vào năm Đinh Mùi 2027, theo tử vi cổ truyền người tuổi Tý gặp cục diện Tương Hại với Thái Tuế — một trong bốn dạng Thái Tuế thường được khuyên nên chuẩn bị tâm thế kỹ lưỡng về quan hệ và tài chính.",
-    bodyParas: [
-      "Người tuổi Tý vốn nhanh nhẹn, chăm chỉ và hay tính toán kỹ lưỡng. Thế nhưng trong những năm phạm Hại Thái Tuế, các kế hoạch tưởng chừng rất chắc chắn đôi khi lại nảy sinh trục trặc bất ngờ ngay ở bước cuối.",
-      "Điều đáng lưu tâm hơn cả là những rắc rối âm ỉ kéo dài: lời nói dễ bị hiểu sai ý, áp lực từ người xung quanh hoặc những khoản chi nhỏ lẻ lặp lại liên tục khiến khoản tích lũy cả năm vơi đi lúc nào không hay."
-    ],
+    headline: "Lưu tâm tuổi Tý năm 2027: Hại Thái Tuế — đề phòng “làm nhiều hưởng ít, vướng hiểu lầm”",
+    sapo: "Bước vào năm Đinh Mùi 2027, người tuổi Tý gặp cục diện Tương Hại với Thái Tuế: các kế hoạch tưởng chừng rất chắc chắn lại dễ trục trặc ở bước chốt cuối và phát sinh khoản chi âm thầm.",
     warnings: [
-      { title: "Dễ gặp trục trặc ở bước chốt cuối", desc: "Công việc và kế hoạch hợp tác đang thuận bỗng chững lại, dễ phát sinh hiểu lầm với đồng nghiệp hoặc đối tác gần gũi." },
-      { title: "Nguy cơ hao hụt tài chính âm thầm", desc: "Dễ phát sinh khoản chi ngoài dự tính, cho vay khó thu hồi hoặc vội tin vào các lời mời gọi thiếu chắc chắn." },
-      { title: "Tâm trạng dễ căng thẳng, khó ngủ", desc: "Áp lực từ công việc lẫn chuyện gia đình dễ khiến người tuổi Tý lo nghĩ nhiều, khó giữ được sự nhẹ nhàng thường ngày." }
+      { title: "Dễ gặp trục trặc ở bước chốt cuối", desc: "Công việc và hợp tác đang thuận bỗng chững lại, dễ vướng hiểu lầm hoặc tiểu nhân nói sau lưng." },
+      { title: "Hao hụt tài chính âm thầm", desc: "Phát sinh nhiều khoản chi ngoài dự tính, cho vay khó thu hồi hoặc vội tin lời mời gọi thiếu chắc chắn." },
+      { title: "Tâm trạng căng thẳng, khó ngủ", desc: "Áp lực công việc lẫn gia đình dồn lại khiến đầu óc nặng nề, khó giữ sự tỉnh táo thường ngày." }
     ],
-    pullQuote: "“Trong năm Hại Thái Tuế, điều khiến nhiều người tiếc nhất không phải vì thiếu nỗ lực — mà vì chủ quan không chuẩn bị điểm tựa tinh thần sớm trước khi năm mới bắt đầu.”",
-    solution: "Thiên Thủ Thiên Nhãn Bồ Tát là vị Phật bản mệnh độ trì riêng cho người tuổi Tý — biểu tượng của lòng từ bi và sự soi sáng, giúp gia chủ giữ tâm tĩnh tại, nhận diện đúng người đúng việc suốt năm 2027."
+    solution: "Thiên Thủ Thiên Nhãn Bồ Tát độ trì riêng tuổi Tý — chuẩn bị sớm trước Tết Nguyên Đán giúp giữ tâm tĩnh tại, tránh hao tài và nhận diện đúng người đúng việc suốt năm 2027."
   },
   "suu": {
     slug: "suu", name: "Sửu", years: "1973, 1985, 1997, 2009",
     buddha: "Hư Không Tạng Bồ Tát",
     tag2027: "Xung Thái Tuế", tagMild: false,
     img: "assets/images/tuoi-suu.webp",
-    headline: "Lưu tâm đặc biệt tuổi Sửu 2027: Chính Xung Thái Tuế — năm nhiều biến động về công việc và dòng tiền",
-    sapo: "Năm Đinh Mùi 2027 tạo thế Sửu – Mùi tương xung. Theo quan niệm tử vi truyền thống, năm Xung Thái Tuế thường mang lại nhiều thay đổi bất ngờ, đòi hỏi gia chủ giữ vững tay chèo ngay từ đầu năm.",
-    bodyParas: [
-      "Người tuổi Sửu cả đời chịu thương chịu khó, đi lên bằng thực lực. Tuy nhiên ở năm Xung Thái Tuế, hoàn cảnh bên ngoài rất dễ thay đổi đột ngột: điều chuyển công việc, xoay hướng làm ăn hoặc phát sinh khoản chi lớn trong gia đình.",
-      "Nếu thiếu sự điềm tĩnh và điểm tựa tinh thần vững vàng, một quyết định nóng vội trong lúc căng thẳng hoàn toàn có thể ảnh hưởng kéo dài sang cả những năm tiếp theo."
-    ],
+    headline: "Lưu tâm đặc biệt tuổi Sửu 2027: Chính Xung Thái Tuế — biến động mạnh công việc & dòng tiền",
+    sapo: "Năm Đinh Mùi 2027 tạo thế Sửu – Mùi tương xung. Đây là năm hoàn cảnh bên ngoài dễ thay đổi đột ngột, một quyết định nóng vội trong lúc căng thẳng có thể làm hao hụt thành quả tích cóp nhiều năm.",
     warnings: [
-      { title: "Thay đổi bất ngờ trong công việc và thu nhập", desc: "Dễ gặp sự xáo trộn về vị trí làm việc, hướng kinh doanh hoặc phải xoay xở các khoản chi phát sinh ngoài dự tính." },
-      { title: "Giao tiếp và đi lại cần giữ cái đầu lạnh", desc: "Tranh luận nhỏ dễ trở nên gay gắt nếu thiếu kiềm chế; việc di chuyển đường dài cũng cần giữ sự tập trung cao." },
-      { title: "Mệt mỏi kéo dài vì tự ôm đồm lo toan", desc: "Thói quen gánh vác một mình dễ khiến giấc ngủ chập chờn và tinh thần xuống sức khi nhiều việc dồn cùng lúc." }
+      { title: "Xáo trộn bất ngờ về việc làm & dòng tiền", desc: "Dễ gặp thay đổi vị trí, hướng kinh doanh hoặc phải xoay xở khoản chi lớn phát sinh đột ngột." },
+      { title: "Giao tiếp & đi lại dễ nóng vội", desc: "Tranh luận nhỏ dễ trở nên gay gắt làm mất mối làm ăn; đi lại đường dài cần giữ đầu óc thật tỉnh táo." },
+      { title: "Tự ôm đồm lo toan, dễ kiệt sức", desc: "Thói quen gánh vác một mình khi nhiều việc dồn cùng lúc dễ làm suy giảm tinh thần và giấc ngủ." }
     ],
-    pullQuote: "“Xung Thái Tuế không phải để hoang mang — mà là lời nhắc quan trọng nhất để người tuổi Sửu chuẩn bị sẵn sự vững vàng cho mình ngay từ trước Tết.”",
-    solution: "Hư Không Tạng Bồ Tát là vị Phật bản mệnh hộ trì người tuổi Sửu — tượng trưng cho trí tuệ rộng lớn và kho tàng phúc đức, giúp gia chủ giữ tâm ổn định và vững bước qua năm biến động."
+    solution: "Hư Không Tạng Bồ Tát hộ trì người tuổi Sửu — thỉnh sớm từ trước giao thừa để có điểm tựa vững vàng, giữ chặt kho tài lộc và đi qua năm Xung Thái Tuế êm đẹp."
   },
   "dan": {
     slug: "dan", name: "Dần", years: "1974, 1986, 1998, 2010",
     buddha: "Hư Không Tạng Bồ Tát",
     tag2027: "Mở vận giữ tài", tagMild: true,
     img: "assets/images/tuoi-suu.webp",
-    headline: "Vận trình tuổi Dần năm 2027: Thời cơ mở rộng nhưng cần giữ chặt túi tiền, tránh “vào nhanh ra vội”",
-    sapo: "Bước sang năm Đinh Mùi 2027, người tuổi Dần có nhiều tín hiệu khởi sắc trong công việc, nhưng theo tử vi lại dễ hao lộc nếu chủ quan hoặc chi tiêu, đầu tư quá vội vàng.",
-    bodyParas: [
-      "Người tuổi Dần có khí phách quyết đoán, dám nghĩ dám làm. Trong năm 2027, cơ hội tăng thu nhập mở ra khá rõ, nhưng ranh giới giữa giữ được của và hụt tay lại nằm ở sự tỉnh táo khi ra quyết định.",
-      "Không ít người tuổi Dần gặp cảnh tiền vào rất đều nhưng chỉ vì vài lần đầu tư dàn trải hoặc thẳng tính làm phật lòng người nâng đỡ mà thành quả tích cóp nhiều tháng bị vơi đi đáng tiếc."
-    ],
+    headline: "Tuổi Dần năm 2027: Tiền vào đều nhưng dễ “vào nhanh ra vội” nếu chủ quan đầu năm",
+    sapo: "Năm Đinh Mùi 2027 mở ra nhiều cơ hội tăng thu nhập cho tuổi Dần, nhưng điểm đáng ngại nhất lại là tình trạng làm ra tiền mà khó giữ — dễ hụt tay vì nóng vội hoặc tin nhầm người.",
     warnings: [
-      { title: "Hao hụt tài chính vì quyết định vội vàng", desc: "Dễ bị cuốn theo lời mời gọi sinh lời nhanh mà thiếu khâu kiểm chứng kỹ, dẫn tới kẹt dòng tiền." },
-      { title: "Thẳng tính vô tình đánh mất thiện cảm", desc: "Lời nói bộc trực nơi công sở hoặc khi đàm phán dễ khiến đối tác hiểu nhầm, lỡ cơ hội hợp tác tốt." },
-      { title: "Mất cân bằng giữa công việc và nghỉ ngơi", desc: "Nhịp làm việc dồn dập dễ khiến cơ thể mệt mỏi, giảm sự sắc bén khi đứng trước việc lớn." }
+      { title: "Hao tài vì xuống tiền quá vội", desc: "Dễ bị cuốn theo lời mời đầu tư sinh lời nhanh khi chưa kiểm kỹ, dẫn tới kẹt vốn và thất thoát." },
+      { title: "Thẳng tính dễ mất lòng quý nhân", desc: "Một lời nói bộc trực lúc đàm phán có thể làm hỏng mối hợp tác béo bở ngay trước khi chốt." },
+      { title: "Lao lực đầu năm, hụt hơi cuối năm", desc: "Ôm việc dồn dập dễ khiến phán đoán kém sắc bén đúng lúc cần đưa ra quyết định tài chính quan trọng." }
     ],
-    pullQuote: "“Kiếm được tiền là bản lĩnh, nhưng giữ trọn phúc lộc qua một năm nhiều cơ hội lại cần một cái đầu lạnh và tâm thế thật tĩnh.”",
-    solution: "Hư Không Tạng Bồ Tát độ trì tuổi Dần — điểm tựa giúp tiết chế nóng vội, khai mở trí tuệ sáng suốt để giữ chặt thành quả và đón đúng quý nhân đồng hành."
+    solution: "Hư Không Tạng Bồ Tát độ trì tuổi Dần — thỉnh sớm trước Tết giúp tiết chế nóng vội, giữ cái đầu lạnh để khóa chặt tiền tài và đón đúng quý nhân nâng đỡ."
   },
   "mao": {
     slug: "mao", name: "Mão", years: "1975, 1987, 1999, 2011",
     buddha: "Văn Thù Bồ Tát",
     tag2027: "Đón quý nhân", tagMild: true,
     img: "assets/images/tuoi-mao.webp",
-    headline: "Vận trình tuổi Mão năm 2027: Nhiều cơ duyên mới nhưng cần giữ tâm sáng, tránh vướng lời ra tiếng vào",
-    sapo: "Năm Đinh Mùi 2027 mang tới nhiều mối quan hệ mới cho người tuổi Mão, song đi kèm với đó là bài toán giữ uy tín cá nhân và quyết đoán đúng lúc trước bước ngoặt công việc.",
-    bodyParas: [
-      "Người tuổi Mão sống trọng tình cảm và mềm mỏng nên đôi khi vì cả nể mà đứng giữa những câu chuyện rắc rối không thuộc về mình. Nếu thiếu ranh giới rõ ràng, lời bàn tán xung quanh rất dễ ảnh hưởng đến uy tín gây dựng bấy lâu.",
-      "Bên cạnh đó, việc phân tâm vì những chuyện bên lề có thể khiến bạn do dự đúng thời điểm cần chốt cơ hội tốt cho sự nghiệp và tài chính."
-    ],
+    headline: "Tuổi Mão năm 2027: Nhiều cơ duyên tài lộc nhưng dễ vướng thị phi & mất lộc vì cả nể",
+    sapo: "Bước sang năm Đinh Mùi 2027, vận quan hệ của người tuổi Mão mở rộng mạnh — nhưng ranh giới giữa gặp quý nhân và vướng rắc rối lời ra tiếng vào lại rất mong manh nếu thiếu tỉnh táo.",
     warnings: [
-      { title: "Dễ bị cuốn vào chuyện thị phi không đáng", desc: "Cần chọn lọc người chia sẻ để giữ uy tín cá nhân và bảo vệ các mối hợp tác quan trọng." },
-      { title: "Do dự đúng lúc thời cơ mở ra", desc: "Tâm trạng thiếu dứt khoát dễ khiến bạn chậm một nhịp trước các quyết định nâng tầm thu nhập." },
-      { title: "Giữ hòa khí trong gia đạo", desc: "Tránh mang những áp lực và bực dọc bên ngoài về làm nặng không khí trong gia đình." }
+      { title: "Dễ bị kéo vào thị phi không đáng", desc: "Cả nể chia sẻ nhầm người dễ khiến uy tín cá nhân bị ảnh hưởng, làm chậm đường thăng tiến." },
+      { title: "Chần chừ để tuột mất cơ hội tốt", desc: "Bị phân tâm bởi chuyện bên lề dễ khiến bạn do dự đúng lúc cần chốt kèo nâng tầm thu nhập." },
+      { title: "Chịu thiệt tài chính vì ngại từ chối", desc: "Dễ đứng ra gánh việc hoặc hỗ trợ tiền bạc cho người khác khiến kế hoạch của mình bị hụt." }
     ],
-    pullQuote: "“Giữa nhiều mối quan hệ đan xen, một tâm trí sáng suốt và vững vàng chính là tấm khiên tốt nhất giúp tuổi Mão đón đúng quý nhân.”",
-    solution: "Văn Thù Bồ Tát là vị Phật bản mệnh của người tuổi Mão — biểu tượng của trí tuệ tối thượng, giúp gia chủ nhìn thấu bản chất sự việc, tránh xa thị phi và nắm bắt đúng thời cơ."
+    solution: "Văn Thù Bồ Tát hộ mệnh tuổi Mão — biểu tượng trí tuệ soi sáng, giúp gia chủ nhìn rõ người nên tin, tránh xa thị phi và nắm trọn cơ hội tài lộc ngay từ đầu năm 2027."
   },
   "thin": {
     slug: "thin", name: "Thìn", years: "1976, 1988, 2000, 2012",
     buddha: "Phổ Hiền Bồ Tát",
     tag2027: "Giữ lộc vững vị thế", tagMild: true,
     img: "assets/images/tuoi-thin.webp",
-    headline: "Lưu tâm tuổi Thìn năm Đinh Mùi 2027: Giữ vững vị thế, cẩn trọng dòng tiền và các kế hoạch hợp tác",
-    sapo: "Bước sang năm Đinh Mùi 2027, người tuổi Thìn mang nhiều dự định lớn nhưng theo tử vi lại cần đặc biệt thận trọng trong quản lý dòng tiền, rà soát giấy tờ và giữ tâm thế điềm tĩnh.",
-    bodyParas: [
-      "Người tuổi Thìn thường gánh trên vai nhiều kỳ vọng — từ bản thân, gia đình cho tới công việc. Cũng vì quen ở thế chủ động nên đôi khi dễ chủ quan khi duyệt các khoản chi lớn hoặc tin tưởng quá nhanh vào lời hứa miệng.",
-      "Trong năm 2027, chỉ cần chậm lại một bước để kiểm kỹ điều khoản và giữ tinh thần ổn định, bạn sẽ tránh được những khoản hao hụt ngoài ý muốn và từng bước củng cố nền tảng tài lộc vững chắc."
-    ],
+    headline: "Tuổi Thìn năm 2027: Đề phòng kẹt dòng tiền, sai sót giấy tờ & khoản chi lớn ngoài dự tính",
+    sapo: "Người tuổi Thìn mang nhiều dự định lớn trong năm 2027, nhưng chỉ một phút chủ quan khi ký kết hoặc tin lời hứa miệng cũng có thể làm hao hụt khoản tích lũy vất vả mới gây dựng được.",
     warnings: [
-      { title: "Cẩn trọng giấy tờ, hợp đồng và khoản chi lớn", desc: "Cần rà soát kỹ các điều khoản hợp tác để tránh bị động dòng tiền hoặc phát sinh chi phí ngoài dự kiến." },
-      { title: "Tỉnh táo trước lời mời gọi lợi nhuận nhanh", desc: "Không nên vội xuống tiền theo cảm xúc khi chưa nắm chắc độ an toàn và khả năng thu hồi." },
-      { title: "Giải tỏa áp lực kỳ vọng kéo dài", desc: "Cân bằng giữa công việc và nghỉ ngơi để giữ tinh thần nhẹ nhàng, tránh nóng nảy với người thân cận." }
+      { title: "Rủi ro giấy tờ, hợp đồng & dòng tiền", desc: "Chủ quan bỏ qua chi tiết nhỏ trong thỏa thuận dễ khiến bị động tiền bạc hoặc phát sinh chi phí lớn." },
+      { title: "Dễ xuống tiền theo cảm xúc", desc: "Lời mời gọi lợi nhuận nhanh đầu năm dễ làm lung lay nếu không giữ tâm thế thật tĩnh để kiểm chứng." },
+      { title: "Áp lực kỳ vọng dễ gây căng thẳng", desc: "Gánh nặng công việc và gia đình chồng chất dễ khiến nóng nảy, làm rạn nứt quan hệ thân cận." }
     ],
-    pullQuote: "“Người có hoài bão lớn không ngại đường xa — chỉ cần một tâm thế đủ tĩnh và điểm tựa vững vàng để đi chậm mà chắc.”",
-    solution: "Phổ Hiền Bồ Tát là vị Phật bản mệnh độ trì tuổi Thìn — biểu tượng của đức hạnh, sự bền bỉ và bình an, giúp gia chủ vững vàng trước áp lực và tích tụ phúc lộc lâu dài."
+    solution: "Phổ Hiền Bồ Tát độ trì tuổi Thìn — thỉnh sớm trước Tết Nguyên Đán làm điểm tựa vững tâm, giữ chặt thành quả và củng cố vị thế tài lộc bền lâu."
   },
   "ty_ran": {
     slug: "ty_ran", name: "Tỵ", years: "1977, 1989, 2001, 2013",
     buddha: "Phổ Hiền Bồ Tát",
     tag2027: "Vững tâm dưỡng lực", tagMild: true,
     img: "assets/images/tuoi-thin.webp",
-    headline: "Vận trình tuổi Tỵ năm 2027: An tâm dưỡng lực, tránh ôm đồm quá sức và cả nể chuyện tiền bạc",
-    sapo: "Vốn sâu sắc và cẩn trọng, nhưng bước vào năm Đinh Mùi 2027, người tuổi Tỵ dễ rơi vào nhịp bận rộn nhiều đầu mối cùng lúc — cần biết giữ sức và đặt ranh giới rõ ràng trong tài chính.",
-    bodyParas: [
-      "Điểm cần lưu tâm nhất với tuổi Tỵ trong năm 2027 là khối lượng công việc tăng lên nhanh, dễ khiến tâm trí luôn trong trạng thái suy nghĩ nhiều và ảnh hưởng chất lượng giấc ngủ.",
-      "Bên cạnh đó, sự cả nể khi người quen nhờ đứng ra bảo lãnh hoặc hỗ trợ tài chính cũng cần được cân nhắc kỹ để bảo vệ sự an toàn cho chính gia đình mình."
-    ],
+    headline: "Tuổi Tỵ năm 2027: Tránh hao lực vì ôm đồm & hao tiền vì cả nể chuyện bảo lãnh",
+    sapo: "Năm Đinh Mùi 2027 khiến khối lượng công việc của tuổi Tỵ tăng nhanh đột ngột — nếu không giữ sự tỉnh táo và ranh giới rõ ràng trong tiền bạc, bạn rất dễ mệt tâm mà tiền vẫn khó tụ.",
     warnings: [
-      { title: "Tránh suy tư quá độ làm hao tổn tinh thần", desc: "Nên sắp xếp nhịp nghỉ ngơi điều độ, giữ giấc ngủ sâu để tinh thần luôn minh mẫn." },
-      { title: "Thận trọng khi đứng ra bảo lãnh tài chính", desc: "Cần rõ ràng nguyên tắc tiền bạc để giữ trọn cả tài sản lẫn tình cảm với người xung quanh." },
-      { title: "Tập trung đầu việc trọng tâm", desc: "Tránh dàn trải quá nhiều việc cùng lúc khiến kết quả chậm như kỳ vọng." }
+      { title: "Hao tổn tinh thần, khó ngủ sâu", desc: "Suy nghĩ nhiều đầu mối cùng lúc khiến cơ thể mỏi mệt, dễ mắc sai sót không đáng ở việc chính." },
+      { title: "Nguy cơ mất tiền vì cả nể người quen", desc: "Đứng ra bảo lãnh hoặc cho vay thiếu ràng buộc trong năm 2027 rất dễ rơi vào thế khó đòi." },
+      { title: "Làm dàn trải khiến tài lộc bị phân tán", desc: "Ôm quá nhiều hướng nhỏ cùng lúc dễ tốn công sức mà kết quả thu về chậm hơn kỳ vọng." }
     ],
-    pullQuote: "“Khi sức khỏe và sự bình ổn trong tâm trí được giữ vững, mọi kế hoạch tài lộc trong năm 2027 mới có nền tảng để đi đường dài.”",
-    solution: "Thỉnh Phổ Hiền Bồ Tát hộ mệnh giúp người tuổi Tỵ giữ tâm an nhiên, buông bớt lo toan thừa thãi và duy trì phong độ vững vàng suốt năm mới."
+    solution: "Phổ Hiền Bồ Tát hộ mệnh tuổi Tỵ — giúp buông bớt lo âu thừa thãi, giữ đầu óc minh mẫn để bảo vệ tiền bạc và đi đường dài vững chắc năm 2027."
   },
   "ngo": {
     slug: "ngo", name: "Ngọ", years: "1978, 1990, 2002, 2014",
     buddha: "Đại Thế Chí Bồ Tát",
     tag2027: "Đón vận bứt phá", tagMild: true,
     img: "assets/images/tuoi-ngo.webp",
-    headline: "Vận trình tuổi Ngọ năm 2027: Cơ hội bứt phá mở ra, giữ cái đầu lạnh để không lỡ nhịp vì nóng vội",
-    sapo: "Năm Đinh Mùi 2027 mở ra nhiều hướng phát triển mới cho người tuổi Ngọ, nhưng đi cùng tốc độ nhanh là bài toán tiết chế sự sốt ruột ở những khâu quyết định quan trọng.",
-    bodyParas: [
-      "Người tuổi Ngọ năng động, thích làm nhanh và ghét chờ đợi. Tuy nhiên trong năm nhịp sống tăng tốc, những quyết định chốt quá vội đôi khi lại tạo ra sai sót nhỏ nhưng tốn nhiều công sức sửa chữa.",
-      "Ngoài ra, năm nay tuổi Ngọ có xu hướng di chuyển, công tác nhiều hơn nên việc giữ tinh thần tỉnh táo, bình tĩnh trên mọi chặng đường là điều rất cần thiết."
-    ],
+    headline: "Tuổi Ngọ năm 2027: Cơ hội bứt phá lớn nhưng dễ lỡ nhịp & sai sót vì chốt quá vội",
+    sapo: "Nhịp công việc năm Đinh Mùi 2027 của người tuổi Ngọ tăng tốc rõ rệt. Chỉ cần giữ được cái đầu lạnh ở những khúc cua quan trọng, bạn sẽ bứt lên mạnh; ngược lại, sốt ruột sẽ phải trả giá bằng tiền.",
     warnings: [
-      { title: "Tiết chế quyết định nhanh theo cảm xúc", desc: "Chậm lại kiểm tra thêm một nhịp trước khi ký kết hoặc xuống tiền sẽ giúp bảo toàn lợi thế." },
-      { title: "Giữ hòa khí với cộng sự và khách hàng", desc: "Sự khiêm nhường và điềm đạm giúp bạn ghi điểm uy tín và mở rộng mạng lưới hỗ trợ." },
-      { title: "Tập trung cao độ khi đi lại, công tác xa", desc: "Tránh tâm lý vội vàng làm phân tâm trên những hành trình dài ngày." }
+      { title: "Chốt vội theo cảm xúc dễ trả giá đắt", desc: "Thiếu 1 nhịp kiểm tra trước khi ký kết hoặc xuống tiền dễ tạo sai sót tốn nhiều công sức sửa chữa." },
+      { title: "Nóng tính dễ đánh mất khách & cộng sự", desc: "Áp lực tiến độ dễ khiến lời nói gắt gỏng, vô tình đẩy người sẵn sàng hỗ trợ mình ra xa." },
+      { title: "Đi lại, công tác nhiều cần giữ tỉnh táo", desc: "Di chuyển dày đặc trong năm 2027 đòi hỏi sự bình tĩnh tuyệt đối, tránh tâm lý vội vàng." }
     ],
-    pullQuote: "“Trong năm 2027, ai giữ được sự điềm tĩnh hơn ở khúc cua quyết định, người đó sẽ nắm trọn thành quả.”",
-    solution: "Đại Thế Chí Bồ Tát độ trì tuổi Ngọ — dùng ánh sáng trí tuệ soi chiếu, giúp gia chủ tiết chế nóng nảy, giữ tâm sáng suốt và biến cơ hội thành tài lộc bền vững."
+    solution: "Đại Thế Chí Bồ Tát độ trì tuổi Ngọ — dùng ánh sáng trí tuệ tiết chế nóng vội, giữ tâm sáng suốt để biến thời cơ 2027 thành tài lộc thực sự."
   },
   "mui": {
     slug: "mui", name: "Mùi", years: "1979, 1991, 2003, 2015",
@@ -342,98 +266,73 @@ const ZODIAC_DATA = {
     tag2027: "Trực Thái Tuế", tagMild: false,
     img: "assets/images/tuoi-mui.webp",
     headline: "Lưu tâm đặc biệt tuổi Mùi 2027: Năm bản mệnh Trực Thái Tuế — chu kỳ 12 năm cần giữ tâm vững nhất",
-    sapo: "2027 là năm Đinh Mùi — năm bản mệnh (Trực Thái Tuế) của người tuổi Mùi. Theo quan niệm cổ truyền, chu kỳ 12 năm lặp lại một lần này thường mang tới nhiều thử thách về tinh thần, công việc lẫn gia đạo.",
-    bodyParas: [
-      "Trong dân gian, năm tuổi luôn là năm được nhắc nhở thận trọng hơn cả. Khi bước vào thế Trực Thái Tuế, tâm lý gia chủ thường nhạy cảm và chịu nhiều sức ép hơn bình thường — dễ khiến chuyện nhỏ trở nên nặng nề nếu không giữ được sự bình tĩnh.",
-      "Các dự định lớn về làm ăn, đầu tư hay thay đổi chỗ ở trong năm bản mệnh đều nên cân nhắc kỹ lưỡng, chuẩn bị sẵn sự bình an trong tâm trí từ trước Tết để mọi bước đi thêm vững vàng."
-    ],
+    sapo: "2027 là năm Đinh Mùi — đúng năm bản mệnh (Trực Thái Tuế) của người tuổi Mùi. Chu kỳ 12 năm lặp lại một lần này thường mang tới nhiều thử thách bất ngờ về công việc, tiền bạc lẫn tinh thần.",
     warnings: [
-      { title: "Nhiều thử thách đòi hỏi kiên trì gấp đôi", desc: "Công việc và kinh doanh dễ gặp giai đoạn chững nhịp bất ngờ, cần giữ vững tinh thần để đi qua êm đẹp." },
-      { title: "Tâm trạng nhạy cảm, dễ nảy sinh hiểu lầm", desc: "Áp lực kéo dài dễ khiến bạn căng thẳng hoặc hiểu sai ý người thân, đồng nghiệp xung quanh." },
-      { title: "Thận trọng với các quyết định tài chính lớn", desc: "Hạn chế mạo hiểm quá đà, ưu tiên phương án an toàn và giữ gìn sức khỏe đều đặn." }
+      { title: "Công việc & làm ăn dễ chững nhịp bất ngờ", desc: "Kế hoạch đang chạy có thể gặp cản trở ngoài dự tính, đòi hỏi sự kiên định gấp đôi bình thường." },
+      { title: "Tâm trạng nhạy cảm, dễ nảy sinh hiểu lầm", desc: "Áp lực kéo dài dễ khiến chuyện nhỏ hóa lớn, gây nặng nề trong giao tiếp với người thân và đồng nghiệp." },
+      { title: "Rủi ro cao khi mạo hiểm tài chính lớn", desc: "Năm bản mệnh tối kỵ đầu tư liều lĩnh; cần ưu tiên phương án chắc chắn và giữ sức khỏe ổn định." }
     ],
-    pullQuote: "“12 năm mới có một lần năm bản mệnh — chuẩn bị tâm thế vững vàng và điểm tựa bình an sớm từ trước Tết luôn là cách đi khôn ngoan nhất.”",
-    solution: "Đại Nhật Như Lai là vị Phật bản mệnh tối cao độ trì tuổi Mùi — ánh sáng trí tuệ xua tan u ám, giúp gia chủ đi qua năm bản mệnh 2027 nhẹ nhàng và vững tâm."
+    solution: "Đại Nhật Như Lai độ trì tối cao cho tuổi Mùi — thỉnh sớm trước Tết Nguyên Đán giúp xua tan u ám, vững tâm vượt năm bản mệnh 2027 bình an."
   },
   "than": {
     slug: "than", name: "Thân", years: "1980, 1992, 2004, 2016",
     buddha: "Đại Nhật Như Lai",
     tag2027: "Chọn đúng quý nhân", tagMild: true,
     img: "assets/images/tuoi-mui.webp",
-    headline: "Vận trình tuổi Thân năm 2027: Tập trung đúng hướng sinh lời, rõ ràng hợp tác để giữ trọn tài lộc",
-    sapo: "Sự thông minh, linh hoạt là thế mạnh lớn của người tuổi Thân, nhưng bước vào năm Đinh Mùi 2027 cần tránh phân tán nguồn lực vào quá nhiều mục tiêu cùng lúc.",
-    bodyParas: [
-      "Khi có nhiều lời mời hợp tác cùng xuất hiện, người tuổi Thân dễ bị cuốn vào việc làm dàn trải. Kết quả là thời gian và chi phí xã giao tăng lên trong khi đầu việc chính lại chưa đạt hiệu suất cao nhất.",
-      "Chỉ cần thống nhất rạch ròi quyền lợi ngay từ đầu và dồn lực vào hướng đi chắc chắn nhất, năm 2027 vẫn mở ra nhiều kết quả rất đáng kỳ vọng cho bạn."
-    ],
+    headline: "Tuổi Thân năm 2027: Cẩn trọng lời mời hợp tác, tránh phân tán vốn và hao phí xã giao",
+    sapo: "Năm Đinh Mùi 2027 mang tới nhiều lời mời làm ăn cho người tuổi Thân, nhưng nếu không sàng lọc kỹ sẽ rất dễ dàn trải vốn liếng, tốn chi phí xã giao mà đầu việc chính lại hụt nhịp.",
     warnings: [
-      { title: "Rõ ràng thỏa thuận khi hợp tác làm ăn", desc: "Thống nhất minh bạch từ đầu giúp tránh những hiểu lầm không đáng về sau." },
-      { title: "Kiểm soát chi phí xã giao và quỹ dự phòng", desc: "Cân đối chi tiêu hợp lý để tài chính luôn chủ động trước mọi cơ hội tốt." },
-      { title: "Tập trung sâu thay vì dàn trải", desc: "Chọn 1–2 mục tiêu quan trọng nhất để giữ năng lượng và chất lượng quyết định." }
+      { title: "Hợp tác mập mờ dễ nảy sinh tranh chấp", desc: "Không chốt rạch ròi quyền lợi ngay từ đầu rất dễ mất cả tình cảm lẫn tiền bạc về cuối năm." },
+      { title: "Tiền bạc hao hụt vì chi tiêu dàn trải", desc: "Vung tay vào nhiều mối xã giao hoặc kèo nhỏ lẻ khiến quỹ dự phòng mỏng đi lúc cần." },
+      { title: "Mất tập trung khỏi nguồn thu chính", desc: "Phân sức quá nhiều hướng dễ khiến bạn bỏ lỡ cơ hội sinh lời chắc chắn nhất ngay trước mắt." }
     ],
-    pullQuote: "“Chọn đúng người đồng hành và tập trung đúng một hướng đi chắc chắn sẽ giúp tuổi Thân giữ trọn thành quả năm 2027.”",
-    solution: "Đại Nhật Như Lai độ trì tuổi Thân — mang lại nguồn năng lượng quang minh giúp gia chủ sáng suốt chọn đúng hướng và giữ vững tài lộc."
+    solution: "Đại Nhật Như Lai độ trì tuổi Thân — mang năng lượng quang minh giúp sáng suốt chọn đúng quý nhân đồng hành và giữ trọn tài lộc năm 2027."
   },
   "dau": {
     slug: "dau", name: "Dậu", years: "1981, 1993, 2005, 2017",
     buddha: "Bất Động Minh Vương",
     tag2027: "Vững bản lĩnh tài lộc", tagMild: true,
     img: "assets/images/tuoi-dau.webp",
-    headline: "Vận trình tuổi Dậu năm 2027: Giữ vững lập trường giữa cạnh tranh, tránh chạy theo tâm lý đám đông",
-    sapo: "Năm Đinh Mùi 2027 đặt người tuổi Dậu vào môi trường cạnh tranh rõ nét hơn. Giữ được bản lĩnh điềm tĩnh và tránh tự tạo áp lực quá lớn sẽ là chìa khóa bảo vệ thành quả.",
-    bodyParas: [
-      "Sự cầu toàn vốn có giúp tuổi Dậu làm việc rất chỉn chu, nhưng khi áp lực doanh số hoặc so sánh xung quanh tăng lên, bạn lại dễ căng thẳng và mất kiên nhẫn trong giao tiếp.",
-      "Về tiền bạc, năm 2027 ưu tiên chiến lược chắc chắn — giữ vững lập trường thay vì vội chạy theo trào lưu đám đông sẽ giúp bảo toàn vốn liếng an toàn."
-    ],
+    headline: "Tuổi Dậu năm 2027: Cạnh tranh gay gắt — giữ lập trường để không mất vốn vì chạy theo đám đông",
+    sapo: "Bước sang năm Đinh Mùi 2027, áp lực cạnh tranh trong công việc của người tuổi Dậu tăng cao rõ rệt. Một phút dao động chạy theo trào lưu hoặc mất bình tĩnh khi thương lượng dễ làm hao hụt thành quả.",
     warnings: [
-      { title: "Giữ sự điềm đạm khi thương lượng", desc: "Kiểm soát tốt lời nói trong lúc chịu áp lực giúp giữ uy tín và mối quan hệ bền lâu." },
-      { title: "Tỉnh táo trước các trào lưu ngắn hạn", desc: "Ưu tiên sự an toàn tài chính thay vì mạo hiểm theo số đông chưa kiểm chứng." },
-      { title: "Giảm bớt áp lực cầu toàn lên bản thân", desc: "Giữ nhịp sống cân bằng giúp bạn linh hoạt và sáng suốt hơn khi xử lý việc khó." }
+      { title: "Dễ mất vốn vì chạy theo trào lưu ngắn hạn", desc: "Sốt ruột thấy người khác kiếm nhanh mà vội xuống tiền theo số đông là bẫy hao tài lớn nhất năm nay." },
+      { title: "Căng thẳng làm mất điểm khi thương lượng", desc: "Sự cầu toàn cộng với áp lực doanh số dễ khiến lời nói cứng nhắc, làm vuột khách hàng tốt." },
+      { title: "Tự tạo áp lực quá lớn lên bản thân", desc: "Ôm nặng nỗi lo được mất khiến tinh thần mệt mỏi, giảm độ linh hoạt khi xử lý tình huống khó." }
     ],
-    pullQuote: "“Giữa một năm nhiều biến chuyển, người giữ được lập trường kiên định như núi đá sẽ là người bảo vệ tốt nhất thành quả của mình.”",
-    solution: "Bất Động Minh Vương hộ trì tuổi Dậu — biểu tượng của ý chí kiên định không lay chuyển, tiếp thêm sự điềm tĩnh và bản lĩnh để gia chủ vững bước."
+    solution: "Bất Động Minh Vương hộ trì tuổi Dậu — biểu tượng ý chí kiên định như núi đá, tiếp thêm bản lĩnh điềm tĩnh để bảo vệ vững chắc thành quả năm 2027."
   },
   "tuat": {
     slug: "tuat", name: "Tuất", years: "1982, 1994, 2006, 2018",
     buddha: "Phật A Di Đà",
     tag2027: "Hình Thái Tuế", tagMild: false,
     img: "assets/images/tuoi-tuat.webp",
-    headline: "Lưu tâm đặc biệt tuổi Tuất 2027: Cục diện Hình Thái Tuế — cẩn trọng giấy tờ, tránh chịu thiệt vì cả nể",
-    sapo: "Bước sang năm Đinh Mùi 2027, người tuổi Tuất gặp cục diện Tương Hình với Thái Tuế — thường được nhắc nhở chú ý đến thủ tục, giấy tờ và ranh giới rõ ràng trong các mối quan hệ.",
-    bodyParas: [
-      "Người tuổi Tuất sống chân thành, trọng chữ tín và hay nhận phần thiệt về mình để giữ hòa khí. Nhưng trong năm phạm Hình Thái Tuế, chính sự cả nể ấy đôi khi lại khiến bạn vướng hiểu lầm hoặc rơi vào thế bất lợi không đáng.",
-      "Từ giấy tờ hành chính, sổ sách cho tới lời ăn tiếng nói hằng ngày đều cần sự cẩn trọng và điềm tĩnh để tránh chuyện nhỏ kéo dài thành phiền muộn."
-    ],
+    headline: "Lưu tâm đặc biệt tuổi Tuất 2027: Hình Thái Tuế — cẩn trọng giấy tờ, tránh chịu thiệt vì cả nể",
+    sapo: "Năm Đinh Mùi 2027 đưa người tuổi Tuất vào cục diện Tương Hình với Thái Tuế — rất dễ phát sinh trục trặc thủ tục, hiểu lầm lời nói hoặc rơi vào thế chịu thiệt tài chính vì quá tin người.",
     warnings: [
-      { title: "Cẩn trọng giấy tờ, thủ tục và lời nói", desc: "Kiểm tra kỹ hồ sơ, hợp đồng trước khi ký và diễn đạt rõ ràng để tránh bị hiểu sai ý." },
-      { title: "Tránh cả nể dẫn đến chịu thiệt tài chính", desc: "Giúp đỡ người xung quanh trong khả năng hợp lý, có nguyên tắc rõ ràng để giữ cả tình lẫn tiền." },
-      { title: "Giữ sự bao dung và yên ấm trong gia đạo", desc: "Chia sẻ nhẹ nhàng với người thân giúp giải tỏa áp lực và duy trì hòa khí suốt năm." }
+      { title: "Trục trặc giấy tờ, hợp đồng & lời nói", desc: "Hồ sơ, sổ sách nếu làm qua loa dễ phát sinh rắc rối kéo dài; lời nói thẳng dễ bị hiểu sai ý." },
+      { title: "Chịu thiệt tiền bạc vì sống quá cả nể", desc: "Giúp đỡ thiếu nguyên tắc rõ ràng trong năm Hình Thái Tuế rất dễ mất tiền mà vẫn mang phiền muộn." },
+      { title: "Áp lực bên ngoài ảnh hưởng hòa khí gia đạo", desc: "Giữ bực dọc trong lòng dễ làm không khí gia đình căng thẳng nếu thiếu sự giải tỏa kịp thời." }
     ],
-    pullQuote: "“Trong năm Hình Thái Tuế, sự tử tế đi cùng tỉnh táo và một điểm tựa tâm an sẽ giúp người tuổi Tuất đi qua mọi việc thật êm ấm.”",
-    solution: "Phật A Di Đà độ trì người tuổi Tuất — biểu tượng của ánh sáng vô lượng và sự an lạc sâu lắng, giúp gia chủ giữ tâm thanh tịnh và đón nhận bình an."
+    solution: "Phật A Di Đà độ trì người tuổi Tuất — thỉnh sớm trước giao thừa để giữ tâm thanh tịnh, tỉnh táo trước mọi giấy tờ và đón nhận bình an suốt năm 2027."
   },
   "hoi": {
     slug: "hoi", name: "Hợi", years: "1983, 1995, 2007, 2019",
     buddha: "Phật A Di Đà",
     tag2027: "Đón lộc giữ an", tagMild: true,
     img: "assets/images/tuoi-tuat.webp",
-    headline: "Vận trình tuổi Hợi năm 2027: Nhiều điểm sáng tài lộc nhưng cần tỉnh táo để không hao hụt vì cả tin",
-    sapo: "Năm Đinh Mùi 2027 mở ra nhiều tín hiệu tích cực cho người tuổi Hợi, tuy nhiên sự hiền hòa và cả nể vẫn là điểm cần lưu tâm để giữ trọn phúc lộc cho gia đình.",
-    bodyParas: [
-      "Người tuổi Hợi sống tình cảm, ngại từ chối khi người quen nhờ vả. Sang năm 2027, chỉ cần biết cách cân đối giữa giúp người và bảo vệ kế hoạch tài chính của bản thân, bạn sẽ giữ được nguồn tích lũy rất ổn định.",
-      "Ngoài ra, nên hạn chế thức khuya lo nghĩ chuyện chưa tới để giữ tinh thần tươi tỉnh và sức khỏe dẻo dai."
-    ],
+    headline: "Tuổi Hợi năm 2027: Điểm sáng tài lộc mở ra nhưng dễ hao hụt nặng nếu cả tin & ngại từ chối",
+    sapo: "Năm Đinh Mùi 2027 đem lại nhiều tín hiệu tài lộc tốt cho người tuổi Hợi, nhưng đức tính hiền hòa và cả nể lại chính là lỗ hổng dễ khiến tiền tích lũy bị thất thoát nếu không giữ nguyên tắc sớm.",
     warnings: [
-      { title: "Tỉnh táo khi cho vay mượn hoặc nhờ vả", desc: "Giữ nguyên tắc rõ ràng về tài chính để kế hoạch tiết kiệm của gia đình không bị xáo trộn." },
-      { title: "Chủ động bảo vệ thành quả công việc", desc: "Mạnh dạn trao đổi thẳng thắn quyền lợi xứng đáng với công sức bạn bỏ ra." },
-      { title: "Chăm sóc giấc ngủ và nhịp nghỉ ngơi", desc: "Ngủ đủ giấc giúp tinh thần sáng suốt, đón trọn năng lượng tích cực mỗi ngày." }
+      { title: "Hao tài vì cho vay mượn, nhờ vả", desc: "Ngại từ chối người quen dễ làm xáo trộn kế hoạch tiết kiệm của cả gia đình trong năm 2027." },
+      { title: "Chịu thiệt quyền lợi nơi làm việc", desc: "Nhún nhường quá mức khiến công sức bỏ ra nhiều nhưng thành quả nhận về không tương xứng." },
+      { title: "Lo nghĩ về đêm làm hao sức khỏe", desc: "Thói quen ôm chuyện chưa tới vào giấc ngủ dễ khiến tinh thần uể oải, bỏ lỡ vận may ban ngày." }
     ],
-    pullQuote: "“Sống thiện là gốc phước, đi cùng sự tỉnh táo để bảo vệ chính mình và gia đình sẽ tạo nên bình an bền lâu.”",
-    solution: "Thỉnh mặt Phật A Di Đà bên mình giúp người tuổi Hợi nuôi dưỡng sự sáng suốt, giữ tâm an nhiên tự tại và bảo toàn phúc lộc vẹn tròn năm 2027."
+    solution: "Phật A Di Đà hộ mệnh tuổi Hợi — nuôi dưỡng sự sáng suốt đi cùng tâm an nhiên tự tại, giúp giữ chặt phúc lộc vẹn tròn cho bản thân và gia đình năm 2027."
   }
 };
 
-// Cảm nhận khách hàng phía dưới (giọng tự nhiên, đời thường hơn)
+// Cảm nhận khách hàng phía dưới
 const PBM_FEEDBACKS = [
   {
     name: "Anh Tuấn (Tuổi Sửu - 1985)",
