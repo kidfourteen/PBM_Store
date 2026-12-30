@@ -2162,3 +2162,381 @@ h2.h-sec {
 .page-selector .footer-compact .footer-hotline a {
   font-size: 12px;
 }
+
+
+/* =========================================================
+   V2.9: SHORTENED HIGH-CONVERTING FUNNEL (329K), 2x2 CRAFT GRID,
+         INLINE 6-ITEM STACK, PACKAGE CARDS & QUICK ORDER POPUP
+   ========================================================= */
+
+/* Chặng 1 gọn hơn (~5:4) để hé lộ ngay tiêu đề bài báo 2027 trên màn hình đầu */
+.v29-page .hero-pure-img {
+  aspect-ratio: 5 / 4;
+  max-height: 360px;
+}
+.v29-page .hero-scroll-cue {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+/* Chặng 2: Bài báo rút gọn đọc 15–20 giây */
+.v29-page .article-section {
+  padding: 16px 15px 20px;
+}
+.v29-page .news-masthead {
+  padding: 6px 0 8px;
+  margin-bottom: 10px;
+}
+.v29-page .news-headline {
+  font-size: 21px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.v29-page .news-sapo {
+  font-size: 14.5px;
+  line-height: 1.56;
+  margin-bottom: 12px;
+}
+.v29-page .news-alert-box {
+  margin: 12px 0 12px;
+  padding: 12px 12px 4px;
+}
+.v29-page .news-alert-item {
+  padding: 7px 0;
+}
+.v29-page .news-solution-bridge {
+  margin-top: 12px;
+  padding: 12px 14px;
+}
+.v29-page .news-bridge-btn {
+  margin-top: 10px;
+}
+
+/* Chặng 3: Tích hợp bảng 6 món siêu gọn ngay trong khối sản phẩm (xóa sốc giá 329K) */
+.v29-page .hero-studio {
+  padding-bottom: 18px;
+}
+.v29-page .hero-img-wrap {
+  aspect-ratio: 5 / 4;
+  max-height: 360px;
+}
+.price-save-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(220, 38, 38, 0.22);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.offer-inline-box {
+  margin: 14px 0 14px;
+  padding: 12px 11px 10px;
+  background: #fdfaf4;
+  border: 1.5px solid var(--bronze-light);
+  border-radius: 6px;
+  color: var(--ink);
+}
+.offer-inline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 6px;
+  border-bottom: 1px dashed #d6cbb9;
+}
+.offer-inline-title {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--lacquer);
+  line-height: 1.3;
+}
+.offer-inline-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--lacquer);
+  padding: 2px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.offer-inline-box .value-table {
+  margin: 4px 0 8px;
+  border: none;
+  background: transparent;
+}
+.offer-inline-box .value-table td {
+  padding: 6px 2px;
+  font-size: 12.5px;
+}
+.offer-inline-box .val-item-sub {
+  font-size: 11.5px;
+}
+.offer-inline-box .value-total-bar {
+  margin-bottom: 0;
+  padding: 10px 12px;
+}
+
+/* Chặng 4: Lưới 2x2 cận cảnh chế tác siêu gọn */
+.v29-page .sec-studio {
+  padding: 18px 14px 20px;
+}
+.craft-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.craft-card {
+  background: var(--bg-studio-soft);
+  border: 1px solid #2e2620;
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.craft-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+.craft-card-cap {
+  padding: 6px 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #e6cf99;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Chặng 5: Form đặt hàng tinh gọn (chọn gói 1 bộ / từ 2 bộ + địa chỉ không bắt buộc) */
+.v29-page #orderSection {
+  padding: 18px 14px 22px;
+}
+.pkg-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.pkg-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 11px;
+  border-radius: 6px;
+  border: 1.5px solid #d6cfc5;
+  background: #faf7f2;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.pkg-card.active {
+  border-color: var(--lacquer);
+  background: #fff7f5;
+  box-shadow: 0 2px 8px rgba(153, 27, 27, 0.08);
+}
+.pkg-card input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--lacquer);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.pkg-card-body {
+  flex: 1;
+  min-width: 0;
+}
+.pkg-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pkg-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.pkg-price {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lacquer);
+  white-space: nowrap;
+}
+.pkg-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.pkg-view-gifts {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--bronze);
+  text-decoration: underline;
+}
+
+.opt-tag {
+  font-weight: 500;
+  font-size: 11.5px;
+  color: var(--jade);
+}
+
+/* Dải 4 cam kết siêu gọn ngay trong Form */
+.trust-strip-compact {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin: 10px 0 12px;
+  padding: 9px 10px;
+  background: #f8f4ec;
+  border: 1px solid #e5dfd5;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.trust-strip-compact span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.3;
+}
+.trust-strip-compact i {
+  font-style: normal;
+  color: var(--jade);
+  font-weight: 800;
+}
+
+/* Chặng 6: 3 Thẻ Giá Trị Cốt Lõi rút gọn (đặt dưới Form) */
+.sec-readmore {
+  padding: 20px 14px 24px;
+  background: #f8f4ec;
+  border-bottom: 1px solid var(--line);
+}
+.benefit-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.benefit-mini-card {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 11px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bronze);
+  border-radius: 5px;
+}
+.benefit-mini-card img {
+  width: 78px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+  background: #14110f;
+  cursor: zoom-in;
+}
+.benefit-mini-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--bronze);
+  margin-bottom: 2px;
+}
+.benefit-mini-card h3 {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.32;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.benefit-mini-card p {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   QUICK ORDER POPUP MODAL (BẬT NGAY KHI BẤM STICKY BAR)
+   ========================================================= */
+.quick-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 12, 10, 0.8);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 105;
+}
+.quick-modal-backdrop.open {
+  display: flex;
+}
+.quick-modal-sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border-top: 3px solid var(--bronze-light);
+  border-radius: 14px 14px 0 0;
+  padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.35);
+  animation: slideUpSheet 0.22s ease-out;
+}
+@keyframes slideUpSheet {
+  from { transform: translateY(40px); opacity: 0.5; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.quick-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.quick-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg-page);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.quick-modal-buddha {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.quick-modal-meta {
+  font-size: 12px;
+  color: var(--jade);
+  font-weight: 600;
+  margin-top: 2px;
+}
