@@ -6,7 +6,7 @@
   <title>Phật Bản Mệnh 2027 | PBM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=9" />
+  <link rel="stylesheet" href="assets/style.css?v=9.1" />
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -17,7 +17,7 @@
   </script>
 </head>
 <body>
-  <div class="app-shell v29-page">
+  <div class="app-shell v29-page v291-page">
     <!-- Topbar tối giản -->
     <header class="topbar">
       <div class="brand-mark"><span class="seal-box">P</span> <span id="topLabel">TUỔI SỬU • 2027</span></div>
@@ -90,6 +90,10 @@
       <div class="hero-img-wrap" id="heroImgWrap">
         <img id="heroMainImg" src="" alt="Mặt Phật Bản Mệnh PBM" loading="lazy" decoding="async" />
       </div>
+      <div class="thumb-hint-bar">
+        <span>Chạm ảnh nhỏ xem tượng đúng tuổi &amp; mặt sau:</span>
+        <span>5 góc chụp thật</span>
+      </div>
       <div class="hero-thumbs" id="heroThumbs"></div>
 
       <div class="hero-body">
@@ -115,7 +119,7 @@
         <div class="offer-inline-box">
           <div class="offer-inline-head">
             <div class="offer-inline-title">Nhận Đủ 6 Món Chỉ Với 329.000đ</div>
-            <span class="offer-inline-tag">MUA 1 TẶNG 5</span>
+            <button type="button" class="offer-inline-tag-btn" id="btnOfferTag">MUA 1 TẶNG 5 →</button>
           </div>
 
           <!-- Slot ảnh chụp trọn bộ 6 món: tự ẩn nếu chưa up combo-6-mon.webp -->
@@ -137,7 +141,7 @@
           </div>
         </div>
 
-        <a href="#orderFormBox" class="cta-btn">THỈNH ĐỦ 6 MÓN — 329.000Đ ↓</a>
+        <button type="button" id="btnHeroCta" class="cta-btn">THỈNH ĐỦ 6 MÓN — 329.000Đ →</button>
 
         <div class="hero-guarantees">
           <span>✓ Mở nắp kiểm tra trước khi trả tiền</span>
@@ -147,27 +151,25 @@
     </section>
 
     <!-- =========================================================
-         CHẶNG 4: CẬN CẢNH CHẾ TÁC (LƯỚI 2x2 SIÊU GỌN)
-         ========================================================= -->
-    <section class="sec-studio">
-      <div class="kicker" style="color:var(--bronze-light);">CẬN CẢNH CHẾ TÁC THỦ CÔNG</div>
-      <h2 class="h-sec" style="margin-bottom:12px; font-size:19px;">Tinh Xảo Từ Mặt Trước Đến Mặt Sau</h2>
-      <div class="craft-grid-2x2" id="craftGrid"></div>
-    </section>
-
-    <!-- =========================================================
-         CHẶNG 5: ẢNH THẬT KHÁCH HÀNG + FORM ĐẶT HÀNG (ĐƯA LÊN SỚM)
+         CHẶNG 4 (V2.9.1): ĐÃ BỎ LƯỚI 4 ẢNH LẶP — ĐƯA THẲNG 3 ẢNH THẬT + FORM LÊN SỚM (~40% SCROLL)
          ========================================================= -->
     <section class="sec-light" id="orderSection">
-      <!-- Ảnh thật khách hàng + 2 đánh giá xác thực sát ngay trên Form -->
+      <!-- 3 ảnh thật khách nhận hàng tạo niềm tin ngay sát trên Form -->
       <div class="kicker">HÌNH ẢNH THỰC TẾ KHÁCH HỮU DUYÊN NHẬN HÀNG</div>
-      <div class="fb-photo-strip" id="fbPhotoStrip" style="margin-top:8px;"></div>
-      <div class="mini-reviews" id="topFeedbackList"></div>
+      <div class="fb-photo-strip" id="fbPhotoStrip"></div>
 
-      <!-- Form Đặt Hàng giảm ma sát: Địa chỉ KHÔNG bắt buộc + Chọn nhanh 2 gói -->
+      <!-- Form Đặt Hàng: Có ảnh sản phẩm chính cắt gọn đúng mẫu + Chọn 2 gói -->
       <div class="form-box" id="orderFormBox">
         <div class="kicker kicker-red text-center">ĐĂNG KÝ THỈNH PHÁP KHÍ • ƯU ĐÃI TRƯỚC TẾT</div>
         <h3 class="serif text-center" style="font-size:20px; margin-bottom:10px;">Điền Thông Tin Nhận Hàng</h3>
+
+        <!-- Ảnh sản phẩm chính cắt gọn đúng tỷ lệ mẫu (tự động đổi theo tuổi khách chọn) -->
+        <div class="order-buddha-banner" id="formBuddhaBanner">
+          <div class="order-buddha-crop">
+            <img id="formBuddhaImg" src="" alt="Phật Bản Mệnh đúng tuổi" loading="lazy" decoding="async" />
+          </div>
+          <span class="order-buddha-zoom-hint">Chạm phóng to</span>
+        </div>
 
         <div class="order-chosen">
           <div>
@@ -178,7 +180,7 @@
         </div>
 
         <form id="orderForm">
-          <!-- Chọn nhanh 2 gói gọn gàng (không gây khựng cho khách mua 1 bộ) -->
+          <!-- Chọn nhanh 2 gói gọn gàng -->
           <div class="pkg-selector" id="pkgSelector">
             <label class="pkg-card active" for="pkgOne">
               <input type="radio" name="pkg" id="pkgOne" value="1" checked />
@@ -200,7 +202,7 @@
                 </div>
                 <div class="pkg-sub">
                   Nhận đủ 2 bộ 6 món + <strong class="vip-random-emphasis">TẶNG NGẪU NHIÊN</strong> 01 pháp khí cao cấp.<br/>
-                  <a href="#giftShowcaseBox" class="pkg-view-gifts" onclick="event.stopPropagation();">Xem 6 mẫu pháp khí tặng kèm bên dưới ↓</a>
+                  <a href="#giftShowcaseBox" class="pkg-view-gifts" id="linkViewGifts">Xem 6 mẫu pháp khí tặng kèm bên dưới ↓</a>
                 </div>
               </div>
             </label>
@@ -253,11 +255,14 @@
     </section>
 
     <!-- =========================================================
-         CHẶNG 6: KHU ĐỌC THÊM (ĐẶT DƯỚI FORM — KHÔNG CẢN ĐƯỜNG CHỐT ĐƠN)
-         6A: Quà đặc quyền đơn >= 2 bộ | 6B: 3 thẻ giá trị | 6C: FAQ | 6D: Đánh giá
+         CHẶNG 5: KHU ĐỌC THÊM (ĐẶT DƯỚI FORM — KHÔNG CẢN ĐƯỜNG CHỐT ĐƠN)
+         5A: Quà đặc quyền đơn >= 2 bộ | 5B: 3 thẻ giá trị | 5C: FAQ | 5D: Đánh giá
          ========================================================= -->
     <section class="sec-readmore">
-      <!-- 6A: Khu trưng bày 6 mẫu Quà Tặng Cao Cấp: CHỈ áp dụng đơn từ 2 sản phẩm -->
+      <!-- 2 Đánh giá xác thực nổi bật đặt gọn ngay dưới Form -->
+      <div class="mini-reviews" id="topFeedbackList" style="margin-bottom:16px;"></div>
+
+      <!-- 5A: Khu trưng bày 6 mẫu Quà Tặng Cao Cấp: CHỈ áp dụng đơn từ 2 sản phẩm -->
       <div class="gift-showcase-box vip-two-box" id="giftShowcaseBox" style="margin-top:0;">
         <div class="gift-showcase-head">
           <span class="gift-vip-pill">ĐẶC QUYỀN ĐƠN TỪ 2 SẢN PHẨM TRỞ LÊN</span>
@@ -270,19 +275,19 @@
         </button>
       </div>
 
-      <!-- 6B: 3 Giá trị cốt lõi rút gọn siêu dễ đọc -->
+      <!-- 5B: 3 Giá trị cốt lõi rút gọn siêu dễ đọc -->
       <div class="kicker" style="margin-top:20px;">VÌ SAO NÊN THỈNH GÀU ĐỒNG NGUYÊN KHỐI PBM?</div>
       <h2 class="h-sec" style="font-size:18.5px; margin-bottom:4px;">3 Giá Trị Bền Vững Theo Năm Tháng</h2>
       <div class="benefit-mini-list" id="benefitMiniList"></div>
 
-      <!-- 6C: 4 Câu hỏi thường gặp -->
+      <!-- 5C: 4 Câu hỏi thường gặp -->
       <div class="faq-wrap" style="margin-top:20px; margin-bottom:0;">
         <div class="faq-heading">Giải Đáp Nhanh Trước Khi Thỉnh</div>
         <div id="faqList"></div>
       </div>
     </section>
 
-    <!-- 6D: Cảm nhận khách hàng khác -->
+    <!-- 5D: Cảm nhận khách hàng khác -->
     <section class="sec-white">
       <div class="kicker">ĐÁNH GIÁ TỪ KHÁCH ĐÃ THỈNH</div>
       <h2 class="h-sec">Cảm Nhận Thực Tế</h2>
@@ -320,7 +325,7 @@
     </div>
 
     <!-- =========================================================
-         POPUP ĐẶT HÀNG NHANH (MỞ TỨC THÌ KHI BẤM NÚT TRÊN STICKY BAR)
+         POPUP ĐẶT HÀNG NHANH (CÓ ẢNH CẮT GỌN ĐÚNG MẪU + GIỮ Ô ĐỊA CHỈ)
          ========================================================= -->
     <div class="quick-modal-backdrop" id="quickOrderModal">
       <div class="quick-modal-sheet" onclick="event.stopPropagation()">
@@ -333,45 +338,55 @@
           <button type="button" class="quick-modal-close" id="btnCloseQuick" aria-label="Đóng">×</button>
         </div>
 
+        <!-- Ảnh sản phẩm chính cắt gọn đúng tỷ lệ mẫu -->
+        <div class="quick-buddha-banner" id="qBuddhaBanner">
+          <div class="order-buddha-crop">
+            <img id="qBuddhaImg" src="" alt="Phật Bản Mệnh đúng tuổi" loading="lazy" decoding="async" />
+          </div>
+        </div>
+
         <form id="quickOrderForm">
-          <div class="pkg-selector" style="margin-bottom:10px;">
-            <label class="pkg-card active" for="qPkgOne" style="padding:9px 10px;">
+          <!-- Chọn nhanh 2 gói xếp 2 cột gọn gàng để giữ đủ không gian cho ô Địa chỉ & nút chốt -->
+          <div class="quick-pkg-grid">
+            <label class="pkg-card active" for="qPkgOne">
               <input type="radio" name="qpkg" id="qPkgOne" value="1" checked />
               <div class="pkg-card-body">
                 <div class="pkg-top">
                   <span class="pkg-title">1 Bộ (Đủ 6 món)</span>
                   <span class="pkg-price">329.000đ</span>
                 </div>
+                <div class="pkg-sub">Freeship toàn quốc</div>
               </div>
             </label>
-            <label class="pkg-card" for="qPkgTwo" style="padding:9px 10px;">
+            <label class="pkg-card" for="qPkgTwo">
               <input type="radio" name="qpkg" id="qPkgTwo" value="2" />
               <div class="pkg-card-body">
                 <div class="pkg-top">
-                  <span class="pkg-title">Từ 2 Bộ + <strong class="vip-random-emphasis">TẶNG NGẪU NHIÊN</strong> pháp khí</span>
+                  <span class="pkg-title">Từ 2 Bộ + Quà VIP</span>
                   <span class="pkg-price">658.000đ</span>
                 </div>
+                <div class="pkg-sub"><strong class="vip-random-emphasis">TẶNG NGẪU NHIÊN</strong> 1 pháp khí</div>
               </div>
             </label>
           </div>
 
-          <div class="form-group" style="margin-bottom:9px;">
+          <div class="form-group">
             <label class="form-label" for="qName">Họ và tên *</label>
             <input class="form-input" id="qName" name="name" type="text" required autocomplete="name" placeholder="VD: Nguyễn Văn An" />
           </div>
-          <div class="form-group" style="margin-bottom:9px;">
+          <div class="form-group">
             <label class="form-label" for="qPhone">Số điện thoại nhận hàng *</label>
             <input class="form-input" id="qPhone" name="phone" type="tel" required autocomplete="tel" placeholder="VD: 0912345678" />
           </div>
-          <div class="form-group" style="margin-bottom:10px;">
-            <label class="form-label" for="qAddress">Địa chỉ <span class="opt-tag">(Không bắt buộc — Shop gọi lấy địa chỉ)</span></label>
+          <div class="form-group">
+            <label class="form-label" for="qAddress">Địa chỉ nhận hàng <span class="opt-tag">(Không bắt buộc — Shop gọi xác nhận)</span></label>
             <input class="form-input" id="qAddress" name="address" type="text" autocomplete="street-address" placeholder="Có thể bỏ trống hoặc ghi ngắn gọn..." />
           </div>
 
           <button type="submit" id="qBtnSubmit" class="cta-btn">
             CHỐT ĐƠN NGAY — 329.000Đ
           </button>
-          <p class="muted text-center" style="font-size:11.5px; margin-top:7px;">
+          <p class="muted text-center" style="font-size:11px; margin-top:6px;">
             ✓ Mở nắp kiểm tra đúng vị Phật &amp; đủ 6 món rồi mới thanh toán.
           </p>
         </form>
@@ -409,6 +424,15 @@
       } catch (e) {}
     }
 
+    // Smooth scroll chuẩn xác có trừ chiều cao topbar (dứt điểm Dead click trên FacebookApp)
+    function scrollToTarget(el) {
+      if (!el) return;
+      const topbar = document.querySelector(".topbar");
+      const offset = (topbar ? topbar.offsetHeight : 48) + 6;
+      const y = el.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+
     const params = new URLSearchParams(window.location.search);
     const slug = params.get("tuoi") || "suu";
     const z = (typeof ZODIAC_DATA !== "undefined" && (ZODIAC_DATA[slug] || ZODIAC_DATA["suu"])) || null;
@@ -425,7 +449,7 @@
     }
 
     if (z) {
-      // CHẶNG 1: Ảnh vị Phật đúng tuổi (gọn 5:4) + Dải dẫn
+      // CHẶNG 1: Ảnh vị Phật đúng tuổi (gọn 5:4) + Dải dẫn mượt
       document.title = `${z.buddha} (Tuổi ${z.name}) — PBM`;
       document.getElementById("topLabel").textContent = `TUỔI ${z.name.toUpperCase()} • 2027`;
       const topBuddhaImg = document.getElementById("topBuddhaImg");
@@ -435,10 +459,26 @@
       document.getElementById("topBuddhaWrap").onclick = () => openZoom(topBuddhaImg.src);
       document.getElementById("heroScrollCueText").textContent = `${z.buddha} • Xem luận giải tuổi ${z.name} 2027`;
 
+      // Ảnh sản phẩm chính cắt gọn đúng mẫu cho Khu đặt hàng & Popup đặt nhanh
+      const formBuddhaImg = document.getElementById("formBuddhaImg");
+      formBuddhaImg.src = z.img;
+      formBuddhaImg.alt = `${z.buddha} — Tuổi ${z.name}`;
+      formBuddhaImg.onerror = () => { formBuddhaImg.src = pbmFallbackImg(z.buddha); };
+      document.getElementById("formBuddhaBanner").onclick = () => openZoom(formBuddhaImg.src);
+
+      const qBuddhaImg = document.getElementById("qBuddhaImg");
+      qBuddhaImg.src = z.img;
+      qBuddhaImg.alt = `${z.buddha} — Tuổi ${z.name}`;
+      qBuddhaImg.onerror = () => { qBuddhaImg.src = pbmFallbackImg(z.buddha); };
+      document.getElementById("qBuddhaBanner").onclick = () => openZoom(qBuddhaImg.src);
+
       // CHẶNG 2: Bài báo luận giải rút gọn 15–20 giây
       document.getElementById("newsCat").textContent = `TỬ VI & BẢN MỆNH • TUỔI ${z.name.toUpperCase()} 2027`;
       document.getElementById("newsCat").className = "news-cat" + (z.tagMild ? " mild-cat" : "");
-      document.getElementById("newsTag").textContent = z.tag2027.toUpperCase();
+      const newsTagEl = document.getElementById("newsTag");
+      newsTagEl.textContent = z.tag2027.toUpperCase();
+      if (z.tagMild) newsTagEl.classList.add("mild-badge");
+
       document.getElementById("headline").textContent = z.headline;
       document.getElementById("sapoText").textContent = z.sapo;
       document.getElementById("alertBoxTitle").textContent = `3 Điểm Tuổi ${z.name} Cần Lưu Tâm Năm 2027`;
@@ -478,11 +518,11 @@
       });
 
       const heroGallery = [
-        { src: "assets/images/open1.webp", alt: "Gàu đồng mở nắp cầm tay" },
-        { src: z.img, alt: z.buddha },
-        { src: "assets/images/open2.webp", alt: "Cận cảnh tôn tượng bên trong" },
-        { src: "assets/images/matsau1.webp", alt: "Mặt sau chạm hoa sen" },
-        { src: "assets/images/matsau2.webp", alt: "Chi tiết hoa văn mây cuộn" }
+        { src: "assets/images/open1.webp", alt: "Gàu đồng mở nắp cầm tay", isBuddha: false },
+        { src: z.img, alt: z.buddha, isBuddha: true },
+        { src: "assets/images/open2.webp", alt: "Cận cảnh tôn tượng bên trong", isBuddha: false },
+        { src: "assets/images/matsau1.webp", alt: "Mặt sau chạm hoa sen", isBuddha: false },
+        { src: "assets/images/matsau2.webp", alt: "Chi tiết hoa văn mây cuộn", isBuddha: false }
       ];
       const heroMainImg = document.getElementById("heroMainImg");
       const heroThumbs = document.getElementById("heroThumbs");
@@ -496,7 +536,7 @@
 
       heroGallery.forEach((it, idx) => {
         const img = document.createElement("img");
-        img.className = "hero-thumb" + (idx === 0 ? " active" : "");
+        img.className = "hero-thumb" + (idx === 0 ? " active" : "") + (it.isBuddha ? " is-buddha-thumb" : "");
         img.src = it.src;
         img.alt = it.alt;
         img.loading = "lazy";
@@ -529,20 +569,7 @@
         vTable.appendChild(tr);
       });
 
-      // CHẶNG 4: Lưới 2x2 cận cảnh chế tác gọn gàng
-      const craftGrid = document.getElementById("craftGrid");
-      (PBM_CRAFT_GRID || []).forEach((it) => {
-        const card = document.createElement("div");
-        card.className = "craft-card";
-        card.onclick = () => openZoom(it.src);
-        card.innerHTML = `
-          <img src="${it.src}" alt="${it.cap}" loading="lazy" decoding="async" onerror="this.src=pbmFallbackImg('${it.cap}')" />
-          <div class="craft-card-cap">${it.cap}</div>
-        `;
-        craftGrid.appendChild(card);
-      });
-
-      // CHẶNG 5: Ảnh thật khách hàng + 2 đánh giá xác thực ngay trên Form
+      // CHẶNG 4: 3 ảnh thật khách nhận hàng ngay sát trên Form
       const fbStrip = document.getElementById("fbPhotoStrip");
       (PBM_FEEDBACK_PHOTOS || []).forEach((item, i) => {
         const wrap = document.createElement("div");
@@ -554,6 +581,7 @@
         fbStrip.appendChild(wrap);
       });
 
+      // CHẶNG 5: 2 đánh giá xác thực nổi bật dời gọn xuống ngay dưới Form
       const topFbList = document.getElementById("topFeedbackList");
       (PBM_TOP_FEEDBACKS || []).forEach((fb) => {
         const div = document.createElement("div");
@@ -568,7 +596,7 @@
         topFbList.appendChild(div);
       });
 
-      // CHẶNG 6A: 6 mẫu quà tặng cao cấp (đơn từ 2 sản phẩm)
+      // CHẶNG 5A: 6 mẫu quà tặng cao cấp (đơn từ 2 sản phẩm)
       const giftGrid = document.getElementById("giftGalleryGrid");
       const gifts = typeof PBM_GIFT_GALLERY !== "undefined" ? PBM_GIFT_GALLERY : [];
       if (gifts.length > 0) {
@@ -586,7 +614,7 @@
         document.getElementById("giftShowcaseBox").style.display = "none";
       }
 
-      // CHẶNG 6B: 3 thẻ giá trị cốt lõi rút gọn
+      // CHẶNG 5B: 3 thẻ giá trị cốt lõi rút gọn
       const benList = document.getElementById("benefitMiniList");
       (PBM_BENEFIT_CARDS || []).forEach((b) => {
         const div = document.createElement("div");
@@ -602,7 +630,7 @@
         benList.appendChild(div);
       });
 
-      // CHẶNG 6C: FAQ Accordion
+      // CHẶNG 5C: FAQ Accordion
       const faqList = document.getElementById("faqList");
       (PBM_FAQS || []).forEach((fq, idx) => {
         const det = document.createElement("details");
@@ -612,7 +640,7 @@
         faqList.appendChild(det);
       });
 
-      // CHẶNG 6D: Đánh giá khách hàng
+      // CHẶNG 5D: Đánh giá khách hàng
       const fbList = document.getElementById("feedbackList");
       (PBM_FEEDBACKS || []).forEach((fb) => {
         const div = document.createElement("div");
@@ -641,6 +669,26 @@
         px.trackViewContent(z);
       });
     }
+
+    // =========================================================
+    // XỬ LÝ CUỘN MƯỢT DỨT ĐIỂM DEAD CLICK TRÊN MOBILE / FACEBOOKAPP
+    // =========================================================
+    document.getElementById("heroScrollCue").addEventListener("click", (e) => {
+      e.preventDefault();
+      scrollToTarget(document.getElementById("articleSection"));
+    });
+
+    document.getElementById("newsBridgeBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      try { if (window.clarity) clarity("event", "click_news_bridge"); } catch (err) {}
+      scrollToTarget(document.getElementById("productCardSection"));
+    });
+
+    document.getElementById("linkViewGifts").addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      scrollToTarget(document.getElementById("giftShowcaseBox"));
+    });
 
     // =========================================================
     // ĐỒNG BỘ UI CHỌN GÓI (1 BỘ 329K vs TỪ 2 BỘ 658K) & TƯ VẤN
@@ -676,13 +724,13 @@
       btnUpsellTwo.addEventListener("click", () => {
         pkgTwo.checked = true;
         syncMainFormUI();
-        formBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        scrollToTarget(formBox);
         setTimeout(() => document.getElementById("inpName").focus(), 420);
       });
     }
 
     // =========================================================
-    // STICKY BAR + QUICK ORDER POPUP
+    // STICKY BAR (CHỐNG CHE NÚT SUBMIT 100%) + QUICK ORDER POPUP
     // =========================================================
     const stickyBar = document.getElementById("stickyBar");
     const productCardSection = document.getElementById("productCardSection");
@@ -690,24 +738,18 @@
     const qPkgOne = document.getElementById("qPkgOne");
     const qPkgTwo = document.getElementById("qPkgTwo");
     const qBtnSubmit = document.getElementById("qBtnSubmit");
-    let isFormVisible = false;
 
     function updateStickyVisibility() {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
       const prodRect = productCardSection.getBoundingClientRect();
-      const pastArticle = prodRect.top <= window.innerHeight * 0.72;
-      const shouldShow = pastArticle && !isFormVisible && !quickModal.classList.contains("open");
+      const formRect = formBox.getBoundingClientRect();
+      const pastArticle = prodRect.top <= vh * 0.72;
+      // Ẩn ngay khi Form chính còn xuất hiện trong vùng nhìn thấy (tránh tuyệt đối việc Sticky đè nút Submit)
+      const formOnScreen = formRect.top < vh - 30 && formRect.bottom > 50;
+      const shouldShow = pastArticle && !formOnScreen && !quickModal.classList.contains("open");
       stickyBar.classList.toggle("hidden", !shouldShow);
     }
 
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => { isFormVisible = e.isIntersecting; });
-          updateStickyVisibility();
-        },
-        { threshold: 0.12 }
-      ).observe(formBox);
-    }
     window.addEventListener("scroll", updateStickyVisibility, { passive: true });
     window.addEventListener("resize", updateStickyVisibility, { passive: true });
     updateStickyVisibility();
@@ -723,20 +765,31 @@
     qPkgOne.addEventListener("change", syncQuickFormUI);
     qPkgTwo.addEventListener("change", syncQuickFormUI);
 
-    function openQuickModal() {
+    function openQuickModal(sourceEvent) {
       quickModal.classList.add("open");
       updateStickyVisibility();
-      try { if (window.clarity) clarity("event", "open_quick_order"); } catch (e) {}
-      setTimeout(() => document.getElementById("qName").focus(), 250);
+      try { if (window.clarity) clarity("event", sourceEvent || "open_quick_order"); } catch (e) {}
     }
     function closeQuickModal() {
       quickModal.classList.remove("open");
       updateStickyVisibility();
     }
 
-    document.getElementById("stickyBtn").addEventListener("click", openQuickModal);
+    // Gắn mở Popup Đặt Nhanh cho: Sticky Bar + Nút CTA Chặng 3 + Nhãn MUA 1 TẶNG 5 (hết Dead Click)
+    document.getElementById("stickyBtn").addEventListener("click", () => openQuickModal("open_quick_sticky"));
+    document.getElementById("btnHeroCta").addEventListener("click", () => openQuickModal("open_quick_hero"));
+    document.getElementById("btnOfferTag").addEventListener("click", () => openQuickModal("open_quick_offer_tag"));
     document.getElementById("btnCloseQuick").addEventListener("click", closeQuickModal);
     quickModal.addEventListener("click", closeQuickModal);
+
+    // Giữ nút CHỐT ĐƠN NGAY dễ thấy khi bàn phím ảo bật lên ở ô Địa chỉ trong Popup
+    ["qName", "qPhone", "qAddress"].forEach((id) => {
+      document.getElementById(id).addEventListener("focus", (e) => {
+        setTimeout(() => {
+          try { e.target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (err) {}
+        }, 280);
+      });
+    });
 
     // Pixel: InitiateCheckout khi khách chạm vào ô SĐT (cả Form chính lẫn Popup)
     ["inpPhone", "qPhone"].forEach((id) => {
