@@ -1,5 +1,5 @@
 // =========================================================================
-// CẤU HÌNH CHUNG PBM - PHẬT BẢN MỆNH (V2.9 — GIÁ 329K & CRO RÚT GỌN)
+// CẤU HÌNH CHUNG PBM - PHẬT BẢN MỆNH (V2.9.3 — POPUP CHỌN TUỔI 0MS & ĐỒNG BỘ 6 MÓN)
 // =========================================================================
 const PBM_CONFIG = {
   BRAND_NAME: "PBM — Phật Bản Mệnh",
@@ -38,7 +38,7 @@ const PBM_VALUE_ITEMS = [
     badge: "Miễn phí"
   },
   {
-    title: "Tặng 01 Vòng tay Tỳ Hưu đen Obsidian",
+    title: "Tặng 02 Vòng tay Tỳ Hưu đen Obsidian",
     sub: "Đá núi lửa tự nhiên hộ thân, hút tài lộc",
     price: "105.000đ",
     free: true,
@@ -59,7 +59,7 @@ const PBM_VALUE_ITEMS = [
     badge: "Miễn phí"
   },
   {
-    title: "Tặng 01 Quà phong thủy ngẫu nhiên tại cửa hàng",
+    title: "Tặng 01 Quà Phong Thuỷ ngẫu nhiên",
     sub: "Đặt từ 2 bộ trở lên được TẶNG NGẪU NHIÊN thêm 01 pháp khí cao cấp",
     price: "",
     free: true,
@@ -163,7 +163,7 @@ const PBM_TOP_FEEDBACKS = [
 // Dữ liệu 12 con giáp năm Đinh Mùi 2027 (V2.9: tinh gọn súc tích + tăng độ sắc nét cho cả 8 tuổi mở vận)
 const ZODIAC_DATA = {
   "ty": {
-    slug: "ty", name: "Tý", years: "1972, 1984, 1996, 2008",
+    slug: "ty", name: "Tý", years: "1960, 1972, 1984, 1996", yearsShort: "60 · 72 · 84 · 96",
     buddha: "Thiên Thủ Thiên Nhãn Bồ Tát",
     tag2027: "Hại Thái Tuế", tagMild: false,
     img: "assets/images/tuoi-ty.webp",
@@ -177,7 +177,7 @@ const ZODIAC_DATA = {
     solution: "Thiên Thủ Thiên Nhãn Bồ Tát độ trì riêng tuổi Tý — chuẩn bị sớm trước Tết Nguyên Đán giúp giữ tâm tĩnh tại, tránh hao tài và nhận diện đúng người đúng việc suốt năm 2027."
   },
   "suu": {
-    slug: "suu", name: "Sửu", years: "1973, 1985, 1997, 2009",
+    slug: "suu", name: "Sửu", years: "1961, 1973, 1985, 1997", yearsShort: "61 · 73 · 85 · 97",
     buddha: "Hư Không Tạng Bồ Tát",
     tag2027: "Xung Thái Tuế", tagMild: false,
     img: "assets/images/tuoi-suu.webp",
@@ -191,7 +191,7 @@ const ZODIAC_DATA = {
     solution: "Hư Không Tạng Bồ Tát hộ trì người tuổi Sửu — thỉnh sớm từ trước giao thừa để có điểm tựa vững vàng, giữ chặt kho tài lộc và đi qua năm Xung Thái Tuế êm đẹp."
   },
   "dan": {
-    slug: "dan", name: "Dần", years: "1974, 1986, 1998, 2010",
+    slug: "dan", name: "Dần", years: "1962, 1974, 1986, 1998", yearsShort: "62 · 74 · 86 · 98",
     buddha: "Hư Không Tạng Bồ Tát",
     tag2027: "Mở vận giữ tài", tagMild: true,
     img: "assets/images/tuoi-suu.webp",
@@ -205,7 +205,7 @@ const ZODIAC_DATA = {
     solution: "Hư Không Tạng Bồ Tát độ trì tuổi Dần — thỉnh sớm trước Tết giúp tiết chế nóng vội, giữ cái đầu lạnh để khóa chặt tiền tài và đón đúng quý nhân nâng đỡ."
   },
   "mao": {
-    slug: "mao", name: "Mão", years: "1975, 1987, 1999, 2011",
+    slug: "mao", name: "Mão", years: "1963, 1975, 1987, 1999", yearsShort: "63 · 75 · 87 · 99",
     buddha: "Văn Thù Bồ Tát",
     tag2027: "Đón quý nhân", tagMild: true,
     img: "assets/images/tuoi-mao.webp",
@@ -219,7 +219,7 @@ const ZODIAC_DATA = {
     solution: "Văn Thù Bồ Tát hộ mệnh tuổi Mão — biểu tượng trí tuệ soi sáng, giúp gia chủ nhìn rõ người nên tin, tránh xa thị phi và nắm trọn cơ hội tài lộc ngay từ đầu năm 2027."
   },
   "thin": {
-    slug: "thin", name: "Thìn", years: "1976, 1988, 2000, 2012",
+    slug: "thin", name: "Thìn", years: "1964, 1976, 1988, 2000", yearsShort: "64 · 76 · 88 · 00",
     buddha: "Phổ Hiền Bồ Tát",
     tag2027: "Giữ lộc vững vị thế", tagMild: true,
     img: "assets/images/tuoi-thin.webp",
@@ -233,7 +233,7 @@ const ZODIAC_DATA = {
     solution: "Phổ Hiền Bồ Tát độ trì tuổi Thìn — thỉnh sớm trước Tết Nguyên Đán làm điểm tựa vững tâm, giữ chặt thành quả và củng cố vị thế tài lộc bền lâu."
   },
   "ty_ran": {
-    slug: "ty_ran", name: "Tỵ", years: "1977, 1989, 2001, 2013",
+    slug: "ty_ran", name: "Tỵ", years: "1965, 1977, 1989, 2001", yearsShort: "65 · 77 · 89 · 01",
     buddha: "Phổ Hiền Bồ Tát",
     tag2027: "Vững tâm dưỡng lực", tagMild: true,
     img: "assets/images/tuoi-thin.webp",
@@ -247,7 +247,7 @@ const ZODIAC_DATA = {
     solution: "Phổ Hiền Bồ Tát hộ mệnh tuổi Tỵ — giúp buông bớt lo âu thừa thãi, giữ đầu óc minh mẫn để bảo vệ tiền bạc và đi đường dài vững chắc năm 2027."
   },
   "ngo": {
-    slug: "ngo", name: "Ngọ", years: "1978, 1990, 2002, 2014",
+    slug: "ngo", name: "Ngọ", years: "1966, 1978, 1990, 2002", yearsShort: "66 · 78 · 90 · 02",
     buddha: "Đại Thế Chí Bồ Tát",
     tag2027: "Đón vận bứt phá", tagMild: true,
     img: "assets/images/tuoi-ngo.webp",
@@ -261,7 +261,7 @@ const ZODIAC_DATA = {
     solution: "Đại Thế Chí Bồ Tát độ trì tuổi Ngọ — dùng ánh sáng trí tuệ tiết chế nóng vội, giữ tâm sáng suốt để biến thời cơ 2027 thành tài lộc thực sự."
   },
   "mui": {
-    slug: "mui", name: "Mùi", years: "1979, 1991, 2003, 2015",
+    slug: "mui", name: "Mùi", years: "1967, 1979, 1991, 2003", yearsShort: "67 · 79 · 91 · 03",
     buddha: "Đại Nhật Như Lai",
     tag2027: "Trực Thái Tuế", tagMild: false,
     img: "assets/images/tuoi-mui.webp",
@@ -275,7 +275,7 @@ const ZODIAC_DATA = {
     solution: "Đại Nhật Như Lai độ trì tối cao cho tuổi Mùi — thỉnh sớm trước Tết Nguyên Đán giúp xua tan u ám, vững tâm vượt năm bản mệnh 2027 bình an."
   },
   "than": {
-    slug: "than", name: "Thân", years: "1980, 1992, 2004, 2016",
+    slug: "than", name: "Thân", years: "1968, 1980, 1992, 2004", yearsShort: "68 · 80 · 92 · 04",
     buddha: "Đại Nhật Như Lai",
     tag2027: "Chọn đúng quý nhân", tagMild: true,
     img: "assets/images/tuoi-mui.webp",
@@ -289,7 +289,7 @@ const ZODIAC_DATA = {
     solution: "Đại Nhật Như Lai độ trì tuổi Thân — mang năng lượng quang minh giúp sáng suốt chọn đúng quý nhân đồng hành và giữ trọn tài lộc năm 2027."
   },
   "dau": {
-    slug: "dau", name: "Dậu", years: "1981, 1993, 2005, 2017",
+    slug: "dau", name: "Dậu", years: "1969, 1981, 1993, 2005", yearsShort: "69 · 81 · 93 · 05",
     buddha: "Bất Động Minh Vương",
     tag2027: "Vững bản lĩnh tài lộc", tagMild: true,
     img: "assets/images/tuoi-dau.webp",
@@ -303,7 +303,7 @@ const ZODIAC_DATA = {
     solution: "Bất Động Minh Vương hộ trì tuổi Dậu — biểu tượng ý chí kiên định như núi đá, tiếp thêm bản lĩnh điềm tĩnh để bảo vệ vững chắc thành quả năm 2027."
   },
   "tuat": {
-    slug: "tuat", name: "Tuất", years: "1982, 1994, 2006, 2018",
+    slug: "tuat", name: "Tuất", years: "1970, 1982, 1994, 2006", yearsShort: "70 · 82 · 94 · 06",
     buddha: "Phật A Di Đà",
     tag2027: "Hình Thái Tuế", tagMild: false,
     img: "assets/images/tuoi-tuat.webp",
@@ -317,7 +317,7 @@ const ZODIAC_DATA = {
     solution: "Phật A Di Đà độ trì người tuổi Tuất — thỉnh sớm trước giao thừa để giữ tâm thanh tịnh, tỉnh táo trước mọi giấy tờ và đón nhận bình an suốt năm 2027."
   },
   "hoi": {
-    slug: "hoi", name: "Hợi", years: "1983, 1995, 2007, 2019",
+    slug: "hoi", name: "Hợi", years: "1971, 1983, 1995, 2007", yearsShort: "71 · 83 · 95 · 07",
     buddha: "Phật A Di Đà",
     tag2027: "Đón lộc giữ an", tagMild: true,
     img: "assets/images/tuoi-tuat.webp",
