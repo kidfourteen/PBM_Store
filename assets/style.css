@@ -2771,3 +2771,114 @@ h2.h-sec {
 .v291-page .form-box {
   padding: 16px 14px;
 }
+
+
+/* =========================================================
+   V2.9.2: TIGHTER HERO CROP (LESS BLACK PADDING), FULL-BLEED
+           1:1 OPEN-LID GALLERY, MINI GIFT THUMBS IN 6-ITEM TABLE,
+           6 REAL CUSTOMER PHOTOS (3x2 GRID)
+   ========================================================= */
+
+/* 1. Crop Chặng 1 sát khoảng đen trên/dưới giống ảnh mẫu (lộ tiêu đề 2027 sớm hơn) */
+.v292-page .hero-pure-img {
+  width: 100%;
+  aspect-ratio: 1.62 / 1;
+  max-height: 288px;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.hero-pure-crop {
+  height: 100%;
+  aspect-ratio: 1.31 / 1;
+  max-width: 100%;
+  overflow: hidden;
+}
+.hero-pure-crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 51.5%;
+  display: block;
+}
+
+/* Căn lại tỷ lệ crop nhẹ 1.31:1 cho ảnh sản phẩm ở Khu đặt hàng & Popup để không cắt móc treo */
+.v292-page .order-buddha-crop,
+.v292-page .quick-buddha-banner .order-buddha-crop {
+  aspect-ratio: 1.31 / 1;
+}
+.v292-page .order-buddha-crop img {
+  object-position: center 51.5%;
+}
+
+/* 2. Chặng 3: Khung ảnh chính vuông 1:1 tràn viền cho ảnh mở nắp & ảnh combo thật (hết 2 vệt đen thừa) */
+.v292-page .hero-img-wrap {
+  aspect-ratio: 1 / 1;
+  max-height: 410px;
+  background: #000000;
+}
+.v292-page .hero-img-wrap img {
+  object-fit: cover;
+}
+.v292-page .hero-img-wrap img.is-contain {
+  object-fit: contain;
+}
+
+/* 3. Khung ảnh thật trọn bộ 6 món ở đầu bảng ưu đãi Chặng 3 */
+.v292-page .combo-photo-banner {
+  margin: 6px 0 8px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.5px solid #d4b97f;
+  background: #14110f;
+}
+.v292-page .combo-photo-banner img {
+  width: 100%;
+  max-height: 290px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* 4. Ảnh vuông siêu nhỏ ngay cạnh từng dòng quà tặng trong bảng 6 món */
+.val-item-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.val-mini-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 5px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #d6c5a3;
+  background: #14110f;
+  cursor: zoom-in;
+  display: block;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+.val-item-text {
+  min-width: 0;
+  flex: 1;
+}
+
+/* 5. Khu 6 ảnh thực tế khách hữu duyên nhận hàng (lưới 3 cột x 2 hàng gọn đẹp) */
+.v292-page .fb-photo-strip {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 8px 0 14px;
+}
+.v292-page .fb-photo-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: #14110f;
+  cursor: zoom-in;
+  display: block;
+}
