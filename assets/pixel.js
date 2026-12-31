@@ -64,7 +64,8 @@
     trackPurchaseOnce: function (phone, zodiac, orderValue, numItems) {
       if (!window.fbq) return false;
       var cleanPhone = (phone || "").replace(/\D/g, "");
-      var dedupKey = "pbm_purchased_" + cleanPhone;
+      var slugPart = zodiac && zodiac.slug ? "_" + zodiac.slug : "";
+      var dedupKey = "pbm_purchased_" + cleanPhone + slugPart;
       if (sessionStorage.getItem(dedupKey)) return false;
 
       var val = Number(orderValue) || PBM_CONFIG.PRICE;

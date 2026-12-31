@@ -13,6 +13,9 @@ function doPost(e) {
       ]);
     }
 
+    const orderPrice = Number(data.price) || 329000;
+    const priceText = String(orderPrice).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "đ";
+
     sheet.appendRow([
       data.created_at || new Date().toLocaleString("vi-VN"),
       data.name || "",
@@ -20,14 +23,14 @@ function doPost(e) {
       data.address || "",
       data.zodiac || "",
       data.buddha || "",
-      data.price || 389000,
+      orderPrice,
       data.utm || "",
       data.page_url || ""
     ]);
 
     if (TELEGRAM_BOT_TOKEN !== "YOUR_TELEGRAM_BOT_TOKEN" && TELEGRAM_CHAT_ID !== "YOUR_TELEGRAM_CHAT_ID") {
       const msg =
-        "ĐƠN MỚI PBM (389.000đ)\n" +
+        "ĐƠN MỚI PBM (" + priceText + ")\n" +
         "Khách: " + (data.name || "") + "\n" +
         "SĐT: " + (data.phone || "") + "\n" +
         "Địa chỉ: " + (data.address || "") + "\n" +

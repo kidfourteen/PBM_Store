@@ -6,7 +6,7 @@
   <title>Phật Bản Mệnh 2027 | PBM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=9.3" />
+  <link rel="stylesheet" href="assets/style.css?v=9.4" />
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -30,7 +30,7 @@
     <section class="hero-pure-wrap">
       <div class="hero-pure-img" id="topBuddhaWrap">
         <div class="hero-pure-crop">
-          <img id="topBuddhaImg" src="assets/images/tuoi-mui.webp" alt="Phật Bản Mệnh PBM" fetchpriority="high" decoding="async" />
+          <img id="topBuddhaImg" src="" alt="Phật Bản Mệnh PBM" fetchpriority="high" decoding="async" />
         </div>
       </div>
       <a href="#articleSection" class="hero-scroll-cue" id="heroScrollCue">
@@ -101,7 +101,7 @@
       <div class="hero-body">
         <div class="hero-meta-row">
           <span id="heroTag">NĂM ĐINH MÙI 2027</span>
-          <span>4.9/5 ★ (1.240+ khách hữu duyên)</span>
+          <span>4.9 ★ (1.240+ đánh giá)</span>
         </div>
         <h2 class="h-main" id="heroTitle" style="font-size:21px; margin-bottom:4px; color:#f5efe6;">...</h2>
         <p style="font-size:13px; color:#c7bdb4;">Đúc đồng nguyên khối mở nắp bản lề • Viền đính đá xanh lục bảo • Mua 1 Tặng 5.</p>
@@ -126,7 +126,7 @@
 
           <div class="combo-photo-banner" onclick="openZoom('assets/images/combo-6-mon.webp')">
             <img src="assets/images/combo-6-mon.webp" alt="Ảnh chụp thật trọn bộ 6 món PBM" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'" />
-            <div class="combo-photo-cap">Ảnh thật trọn bộ 6 món — Kiểm tra đủ mới thanh toán</div>
+            <div class="combo-photo-cap">Ảnh thật trọn bộ 6 món — Kiểm tra đủ mới trả tiền</div>
           </div>
 
           <table class="value-table" id="valueTable"></table>
@@ -309,7 +309,7 @@
           <span class="sticky-price">329.000đ</span>
           <span class="sticky-old">913k</span>
         </div>
-        <div class="sticky-sub">Mua 1 Tặng 5 (6 món) • Freeship trước Tết</div>
+        <div class="sticky-sub">Đủ 6 món • Freeship toàn quốc</div>
       </div>
 
       <button type="button" class="cta-btn sticky-cta" id="stickyBtn">THỈNH NGAY →</button>
@@ -401,6 +401,7 @@
               <label class="zgate-year-label" for="zgateYearInput">Nhập năm sinh:</label>
               <input class="zgate-year-input" id="zgateYearInput" type="tel" inputmode="numeric" maxlength="4" placeholder="VD: 1985" autocomplete="off" />
             </div>
+            <div class="zgate-year-error" id="zgateYearError">Vui lòng nhập năm sinh hợp lệ (từ 1930 đến 2026).</div>
             <div class="zgate-year-result" id="zgateYearResult">
               <div class="zgate-year-match-row">
                 <div class="zgate-year-match-text" id="zgateYearMatchText"></div>
@@ -451,8 +452,8 @@
     </div>
   </div>
 
-  <script src="assets/data.js?v=9.3"></script>
-  <script src="assets/pixel.js?v=9.3"></script>
+  <script src="assets/data.js?v=9.4"></script>
+  <script src="assets/pixel.js?v=9.4"></script>
   <script>
     // Safe Pixel wrapper — AdBlock / Safari chặn pixel.js không bao giờ làm vỡ trang
     function safePixel(fn) {
@@ -530,7 +531,11 @@
     // =========================================================
     let currentZodiac = null;
     let isGateForced = false;
+    let keepScrollOnSelect = false;
     let matchedYearSlug = null;
+    let matchedYearNum = null;
+    let selectedBirthYear = null;
+    let quickModalSource = "Popup Sticky";
 
     function renderStaticSections() {
       // 4 Ô thông số chế tác
@@ -832,9 +837,17 @@
     const gateGrid = document.getElementById("zgateGrid");
     const btnCloseGate = document.getElementById("btnCloseGate");
     const yearInput = document.getElementById("zgateYearInput");
+    const yearError = document.getElementById("zgateYearError");
     const yearResult = document.getElementById("zgateYearResult");
     const yearMatchText = document.getElementById("zgateYearMatchText");
     const yearGoBtn = document.getElementById("zgateYearGoBtn");
+
+    function syncScrollLock() {
+      const qm = document.getElementById("quickOrderModal");
+      const locked = gateModal.classList.contains("open") || (qm && qm.classList.contains("open"));
+      document.documentElement.classList.toggle("gate-locked", locked);
+      document.body.classList.toggle("gate-locked", locked);
+    }
 
     function buildZodiacGateGrid() {
       if (typeof ZODIAC_DATA === "undefined") return;
@@ -857,7 +870,7 @@
           </div>
           ${badgeHtml}
         `;
-        btn.addEventListener("click", () => selectZodiacFromGate(item.slug, "grid_tile"));
+        btn.addEventListener("click", () => selectZodiacFromGate(item.slug, "grid_tile", matchedYearSlug === item.slug ? matchedYearNum : null));
         gateGrid.appendChild(btn);
       });
     }
@@ -877,9 +890,12 @@
     function openZodiacGate(opts) {
       const options = opts || {};
       isGateForced = !!options.forced;
+      keepScrollOnSelect = !!options.keepPosition;
       matchedYearSlug = null;
+      matchedYearNum = null;
       yearInput.value = "";
       yearResult.classList.remove("show");
+      yearError.classList.remove("show");
 
       btnCloseGate.classList.toggle("is-hidden", isGateForced);
       document.getElementById("zgateTitle").textContent = isGateForced
@@ -888,24 +904,33 @@
 
       refreshGateHighlight();
       gateModal.classList.add("open");
-      document.body.classList.add("gate-locked");
       appShell.classList.add("gate-blurred");
+      syncScrollLock();
       updateStickyVisibility();
     }
 
     function closeZodiacGate() {
       if (isGateForced) return;
       gateModal.classList.remove("open");
-      document.body.classList.remove("gate-locked");
       appShell.classList.remove("gate-blurred");
+      syncScrollLock();
       updateStickyVisibility();
     }
 
-    function selectZodiacFromGate(slug, sourceLabel) {
+    function selectZodiacFromGate(slug, sourceLabel, birthYear) {
       const z = typeof ZODIAC_DATA !== "undefined" ? ZODIAC_DATA[slug] : null;
       if (!z) return;
       const wasForced = isGateForced;
+      const shouldKeepPos = keepScrollOnSelect;
       isGateForced = false;
+      keepScrollOnSelect = false;
+
+      if (birthYear) {
+        selectedBirthYear = birthYear;
+      } else if (!currentZodiac || currentZodiac.slug !== slug) {
+        selectedBirthYear = null;
+      }
+
       closeZodiacGate();
 
       safePixel((px) => px.trackSelectZodiac(z, wasForced ? ("gate_" + sourceLabel) : ("switch_" + sourceLabel)));
@@ -916,7 +941,7 @@
         }
       } catch (e) {}
 
-      applyZodiac(slug, { commit: true, updateUrl: true, trackView: true, scrollTop: true });
+      applyZodiac(slug, { commit: true, updateUrl: true, trackView: true, scrollTop: !shouldKeepPos });
     }
 
     // Xử lý gõ 4 số năm sinh (tự sáng ô con giáp + nút xác nhận 1 chạm)
@@ -924,6 +949,7 @@
       const digits = yearInput.value.replace(/\D/g, "").slice(0, 4);
       if (yearInput.value !== digits) yearInput.value = digits;
       matchedYearSlug = null;
+      matchedYearNum = null;
 
       if (digits.length === 4) {
         const yr = parseInt(digits, 10);
@@ -931,13 +957,20 @@
           const info = getCanChiInfo(yr);
           if (info) {
             matchedYearSlug = info.slug;
+            matchedYearNum = yr;
+            yearError.classList.remove("show");
             yearMatchText.innerHTML = `Năm <strong>${yr} (${info.canChi})</strong><br/>Phật hộ mệnh: <strong>${info.zodiac.buddha}</strong>`;
             yearResult.classList.add("show");
             refreshGateHighlight();
             return;
           }
         }
+        yearResult.classList.remove("show");
+        yearError.classList.add("show");
+        refreshGateHighlight();
+        return;
       }
+      yearError.classList.remove("show");
       yearResult.classList.remove("show");
       refreshGateHighlight();
     });
@@ -945,12 +978,12 @@
     yearInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && matchedYearSlug) {
         e.preventDefault();
-        selectZodiacFromGate(matchedYearSlug, "year_enter");
+        selectZodiacFromGate(matchedYearSlug, "year_enter", matchedYearNum);
       }
     });
 
     yearGoBtn.addEventListener("click", () => {
-      if (matchedYearSlug) selectZodiacFromGate(matchedYearSlug, "year_btn");
+      if (matchedYearSlug) selectZodiacFromGate(matchedYearSlug, "year_btn", matchedYearNum);
     });
 
     btnCloseGate.addEventListener("click", closeZodiacGate);
@@ -958,9 +991,9 @@
       if (!isGateForced) closeZodiacGate();
     });
 
-    // Nút Đổi tuổi trên Topbar & trong Form mở lại Popup tại chỗ (giữ nguyên nháp Tên/SĐT)
-    document.getElementById("btnBackZodiac").addEventListener("click", () => openZodiacGate({ forced: false }));
-    document.getElementById("btnChangeInForm").addEventListener("click", () => openZodiacGate({ forced: false }));
+    // Nút Đổi tuổi trên Topbar cuộn lên đầu; trong Form giữ nguyên tại Form để chốt tiếp
+    document.getElementById("btnBackZodiac").addEventListener("click", () => openZodiacGate({ forced: false, keepPosition: false }));
+    document.getElementById("btnChangeInForm").addEventListener("click", () => openZodiacGate({ forced: false, keepPosition: true }));
 
     // =========================================================
     // TỰ ĐỒNG BỘ TÊN / SĐT / ĐỊA CHỈ GIỮA FORM CHÍNH, POPUP & KHI ĐỔI TUỔI
@@ -1045,15 +1078,25 @@
         }
       }
     }
-    pkgOne.addEventListener("change", syncMainFormUI);
-    pkgTwo.addEventListener("change", syncMainFormUI);
+    pkgOne.addEventListener("change", () => {
+      syncMainFormUI();
+      qPkgOne.checked = true;
+      syncQuickFormUI();
+    });
+    pkgTwo.addEventListener("change", () => {
+      syncMainFormUI();
+      qPkgTwo.checked = true;
+      syncQuickFormUI();
+    });
     chkConsult.addEventListener("change", syncMainFormUI);
 
     const btnUpsellTwo = document.getElementById("btnUpsellTwo");
     if (btnUpsellTwo) {
       btnUpsellTwo.addEventListener("click", () => {
         pkgTwo.checked = true;
+        qPkgTwo.checked = true;
         syncMainFormUI();
+        syncQuickFormUI();
         scrollToTarget(formBox);
         setTimeout(() => document.getElementById("inpName").focus(), 420);
       });
@@ -1091,28 +1134,51 @@
         qBtnSubmit.textContent = isTwo ? "CHỐT TỪ 2 BỘ — 658.000Đ" : "CHỐT ĐƠN NGAY — 329.000Đ";
       }
     }
-    qPkgOne.addEventListener("change", syncQuickFormUI);
-    qPkgTwo.addEventListener("change", syncQuickFormUI);
+    qPkgOne.addEventListener("change", () => {
+      syncQuickFormUI();
+      pkgOne.checked = true;
+      syncMainFormUI();
+    });
+    qPkgTwo.addEventListener("change", () => {
+      syncQuickFormUI();
+      pkgTwo.checked = true;
+      syncMainFormUI();
+    });
 
-    function openQuickModal(sourceEvent) {
+    function openQuickModal(sourceEvent, sourceLabel) {
       if (!currentZodiac) {
         openZodiacGate({ forced: true });
         return;
       }
+      quickModalSource = sourceLabel || "Popup Sticky";
       quickModal.classList.add("open");
+      syncScrollLock();
       updateStickyVisibility();
       try { if (window.clarity) clarity("event", sourceEvent || "open_quick_order"); } catch (e) {}
     }
     function closeQuickModal() {
       quickModal.classList.remove("open");
+      syncScrollLock();
       updateStickyVisibility();
     }
 
-    document.getElementById("stickyBtn").addEventListener("click", () => openQuickModal("open_quick_sticky"));
-    document.getElementById("btnHeroCta").addEventListener("click", () => openQuickModal("open_quick_hero"));
-    document.getElementById("btnOfferTag").addEventListener("click", () => openQuickModal("open_quick_offer_tag"));
+    document.getElementById("stickyBtn").addEventListener("click", () => openQuickModal("open_quick_sticky", "Popup Sticky"));
+    document.getElementById("btnHeroCta").addEventListener("click", () => openQuickModal("open_quick_hero", "Popup Chặng 3"));
+    document.getElementById("btnOfferTag").addEventListener("click", () => openQuickModal("open_quick_offer_tag", "Popup Mua 1 Tặng 5"));
     document.getElementById("btnCloseQuick").addEventListener("click", closeQuickModal);
     quickModal.addEventListener("click", closeQuickModal);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const lb = document.getElementById("lightbox");
+      if (lb && lb.classList.contains("open")) {
+        lb.classList.remove("open");
+      } else if (quickModal.classList.contains("open")) {
+        closeQuickModal();
+      } else if (gateModal.classList.contains("open") && !isGateForced) {
+        closeZodiacGate();
+      }
+    });
 
     ["qName", "qPhone", "qAddress"].forEach((id) => {
       document.getElementById(id).addEventListener("focus", (e) => {
@@ -1143,13 +1209,15 @@
         openZodiacGate({ forced: true });
         return;
       }
-      if (phone.replace(/\D/g, "").length < 9) {
-        alert("Vui lòng nhập đúng số điện thoại nhận hàng (ít nhất 9 số).");
+      const cleanPhoneDigits = phone.replace(/\D/g, "");
+      if (cleanPhoneDigits.length < 9 || cleanPhoneDigits.length > 12) {
+        alert("Vui lòng nhập đúng số điện thoại nhận hàng (9–11 chữ số).");
         return;
       }
 
       const utmNow = typeof getUtmQueryString === "function" ? getUtmQueryString() : "";
       const tags = [];
+      if (selectedBirthYear) tags.push("Năm sinh: " + selectedBirthYear);
       if (isTwo) tags.push("Đặt từ 2 bộ (658K + Tặng ngẫu nhiên pháp khí)");
       if (wantConsult) tags.push("Cần gọi tư vấn thêm");
       if (extraNote) tags.push("Ghi chú: " + extraNote);
@@ -1158,6 +1226,7 @@
       const orderPrice = isTwo ? PBM_CONFIG.PRICE_TWO : PBM_CONFIG.PRICE;
       const numItems = isTwo ? 2 : 1;
       const finalAddress = address || "(Khách để trống — Gọi xác nhận địa chỉ)";
+      const zodiacBase = "Tuổi " + z.name + (selectedBirthYear ? " (" + selectedBirthYear + ")" : "");
 
       submitBtn.disabled = true;
       submitBtn.textContent = "ĐANG GỬI ĐĂNG KÝ...";
@@ -1167,7 +1236,7 @@
         name,
         phone,
         address: finalAddress,
-        zodiac: "Tuổi " + z.name + (extraSummary ? " [" + extraSummary + "]" : ""),
+        zodiac: zodiacBase + (extraSummary ? " [" + extraSummary + "]" : ""),
         buddha: z.buddha,
         extra_request: extraSummary,
         price: orderPrice,
@@ -1197,6 +1266,7 @@
           ? "Kiểm tra đúng mẫu, đủ bộ quà & pháp khí tặng kèm trước khi thanh toán (658.000đ)"
           : "Kiểm tra đúng mẫu & đủ 6 món trước khi thanh toán (329.000đ)";
         document.getElementById("successModal").classList.add("open");
+        try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
         resetFn();
       } catch (err) {
         alert("Có lỗi kết nối tạm thời, vui lòng thử bấm lại hoặc gọi 0787.959.222.");
@@ -1218,7 +1288,12 @@
         extraNote: document.getElementById("inpExtraNote").value.trim(),
         sourceTag: "Form chính",
         submitBtn: btnSubmit,
-        resetFn: () => { document.getElementById("orderForm").reset(); syncMainFormUI(); }
+        resetFn: () => {
+          document.getElementById("orderForm").reset();
+          document.getElementById("quickOrderForm").reset();
+          syncMainFormUI();
+          syncQuickFormUI();
+        }
       });
     });
 
@@ -1231,9 +1306,14 @@
         isTwo: qPkgTwo.checked,
         wantConsult: false,
         extraNote: "",
-        sourceTag: "Popup Sticky",
+        sourceTag: quickModalSource,
         submitBtn: qBtnSubmit,
-        resetFn: () => { document.getElementById("quickOrderForm").reset(); syncQuickFormUI(); }
+        resetFn: () => {
+          document.getElementById("orderForm").reset();
+          document.getElementById("quickOrderForm").reset();
+          syncMainFormUI();
+          syncQuickFormUI();
+        }
       });
     });
 
