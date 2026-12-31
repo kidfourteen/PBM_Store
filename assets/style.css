@@ -2889,9 +2889,16 @@ h2.h-sec {
            QUICK 4-DIGIT BIRTH YEAR LOOKUP, COMPACT 3x4 MOBILE GRID)
    ========================================================= */
 
+html.gate-locked,
 body.gate-locked {
   overflow: hidden;
+  overscroll-behavior: none;
   touch-action: none;
+}
+html.gate-locked .zgate-sheet,
+html.gate-locked .quick-modal-sheet {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 
 .app-shell.gate-blurred > *:not(#zodiacGateModal) {
@@ -3227,4 +3234,46 @@ body.gate-locked {
   white-space: nowrap;
   margin-left: 8px;
   cursor: pointer;
+}
+
+
+/* =========================================================
+   V2.9.4: SAFE MOBILE UI FIXES (PRICE ROW WRAP, YEAR ERROR)
+   ========================================================= */
+.v293-page .hero-price-row {
+  flex-wrap: wrap;
+  row-gap: 6px;
+  column-gap: 8px;
+}
+.v293-page .hero-meta-row {
+  gap: 8px;
+  font-size: 11.5px;
+}
+@media (max-width: 400px) {
+  .v293-page .price-big {
+    font-size: 25px;
+  }
+  .v293-page .price-save-pill {
+    padding: 2px 6px;
+    font-size: 10.5px;
+  }
+  .v293-page .ship-note {
+    font-size: 11.5px;
+  }
+}
+
+.zgate-year-error {
+  display: none;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--lacquer);
+  line-height: 1.35;
+}
+.zgate-year-error.show {
+  display: block;
+}
+
+.page-selector .zodiac-tile {
+  text-align: center;
 }
